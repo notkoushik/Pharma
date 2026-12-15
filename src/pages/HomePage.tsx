@@ -41,7 +41,7 @@ export const HomePage: React.FC = () => {
       <HeroIntro onComplete={handleIntroComplete} />
 
       {/* Full-Width Hero Section */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-br from-white via-[#F8FAF6] to-[#EAF3E4]/65 border-b border-[#E5ECE2]">
+      <section className="relative w-full overflow-hidden bg-white border-b border-[#E5ECE2]">
         <svg
           className={`pointer-events-none hidden lg:block absolute right-0 top-0 w-[340px] h-[340px] text-[#4E7D2A] z-20 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             heroReady ? 'opacity-85 translate-x-0 translate-y-0' : 'opacity-0 translate-x-6 -translate-y-6'
@@ -126,7 +126,7 @@ export const HomePage: React.FC = () => {
                   className="w-full h-full object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F8FAF6]/40 via-transparent to-transparent hidden lg:block"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/45 via-transparent to-transparent hidden lg:block"
                   aria-hidden="true"
                 />
                 <svg
@@ -229,7 +229,7 @@ export const HomePage: React.FC = () => {
                 <Reveal
                   key={cap.number}
                   delay={idx * 90}
-                  className={`rounded-xl border border-[#E5ECE2] bg-[#F8FAF6]/75 p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 ${
+                  className={`rounded-xl border border-[#E5ECE2] bg-white shadow-2xs md:shadow-none p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 ${
                     idx > 0 ? 'md:border-l md:border-[#E5ECE2] md:pl-8 xl:pl-10' : ''
                   } md:pr-6 xl:pr-8`}
                 >
@@ -317,14 +317,14 @@ export const HomePage: React.FC = () => {
             </Reveal>
 
             <Reveal delay={100} className="lg:col-span-9">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-0 sm:divide-x sm:divide-[#E5ECE2] sm:rounded-2xl sm:border sm:border-[#E5ECE2] sm:bg-[#F8FAF6]/60 overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-0 sm:divide-x sm:divide-[#E5ECE2] sm:rounded-2xl sm:border sm:border-[#E5ECE2] sm:bg-white overflow-hidden">
                 {THERAPEUTIC_AREAS.map((area, index) => {
                   const isLastOddMobile = index === THERAPEUTIC_AREAS.length - 1;
                   return (
                     <Link
                       key={area.id}
                       to={`/therapeutic-areas?area=${area.id}`}
-                      className={`group flex items-center sm:flex-col sm:justify-center sm:text-center gap-3 sm:gap-0 px-3.5 py-4 sm:px-4 sm:py-7 rounded-xl sm:rounded-none border border-[#E5ECE2] sm:border-0 bg-[#F8FAF6]/80 sm:bg-transparent hover:bg-[#EAF3E4]/65 active:bg-[#EAF3E4] transition-all duration-300 ${
+                      className={`group flex items-center sm:flex-col sm:justify-center sm:text-center gap-3 sm:gap-0 px-3.5 py-4 sm:px-4 sm:py-7 rounded-xl sm:rounded-none border border-[#E5ECE2] sm:border-0 bg-white hover:bg-[#EAF3E4]/45 active:bg-[#EAF3E4] transition-all duration-300 ${
                         isLastOddMobile ? 'col-span-2 sm:col-span-1 justify-center sm:justify-center' : ''
                       }`}
                     >

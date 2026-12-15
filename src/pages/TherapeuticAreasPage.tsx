@@ -32,7 +32,7 @@ export const TherapeuticAreasPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header Band */}
-      <section className="w-full bg-gradient-to-br from-white via-[#F8FAF6] to-[#EAF3E4]/65 border-b border-[#E5ECE2]">
+      <section className="w-full bg-white border-b border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-9 sm:py-14">
           <Breadcrumb current="Therapeutic Areas" />
           <div className="max-w-3xl">
@@ -60,7 +60,7 @@ export const TherapeuticAreasPage: React.FC = () => {
                 className={`snap-start shrink-0 w-[180px] sm:w-[210px] lg:w-auto text-left rounded-2xl p-4 sm:p-5 border transition-all flex flex-col gap-2.5 sm:gap-3 ${
                   active
                     ? 'bg-[#0E3A23] text-white border-[#0E3A23] shadow-sm'
-                    : 'bg-white text-[#0E3A23] border-[#E5ECE2] hover:border-[#4E7D2A]/50 hover:bg-[#F8FAF6]'
+                    : 'bg-white text-[#0E3A23] border-[#E5ECE2] hover:border-[#4E7D2A]/50 hover:bg-[#F7FAF5]'
                 }`}
               >
                 <div
@@ -147,7 +147,7 @@ export const TherapeuticAreasPage: React.FC = () => {
             </div>
 
             {/* Associated Products */}
-            <div className="lg:col-span-5 rounded-2xl bg-[#F8FAF6] border border-[#E5ECE2] p-4 sm:p-6">
+            <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E5ECE2] p-4 sm:p-6">
               <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                 <h4 className="text-[14.5px] sm:text-[15.5px] font-bold text-[#0E3A23]">
                   Key Formulations in {activeArea.name}

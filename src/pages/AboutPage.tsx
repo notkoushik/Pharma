@@ -30,7 +30,7 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Top Split Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F8FAF6] to-[#EAF3E4]/65 border-b border-[#E5ECE2]">
+      <section className="relative overflow-hidden bg-white border-b border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center py-8 sm:py-10 lg:py-0 lg:min-h-[360px]">
             <div className="lg:col-span-6 lg:py-12">
@@ -98,7 +98,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {PILLARS.map(({ title, description, Icon }, idx) => (
               <Reveal key={title} delay={idx * 90}>
-                <div className="h-full rounded-2xl border border-[#E5ECE2] bg-[#F8FAF6]/75 p-5 sm:p-8 hover:border-[#4E7D2A]/50 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300">
+                <div className="h-full rounded-2xl border border-[#E5ECE2] bg-white p-5 sm:p-8 hover:border-[#4E7D2A]/50 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300">
                   <div className="flex items-center gap-3.5 md:block">
                     <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.7} />
@@ -187,7 +187,7 @@ export const AboutPage: React.FC = () => {
               {activeMilestone.summary}
             </p>
           </div>
-          <div className="shrink-0 rounded-xl bg-[#F8FAF6] border border-[#E5ECE2] px-4 py-3.5 sm:px-5 sm:py-4 text-left md:text-right">
+          <div className="shrink-0 rounded-xl bg-white border border-[#E5ECE2] px-4 py-3.5 sm:px-5 sm:py-4 text-left md:text-right">
             <span className="block text-[11px] uppercase tracking-wider font-semibold text-[#5A6B60]">
               Key Milestone
             </span>

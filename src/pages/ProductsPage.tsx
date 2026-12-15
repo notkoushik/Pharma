@@ -60,7 +60,7 @@ export const ProductsPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header Band */}
-      <section className="w-full bg-gradient-to-br from-white via-[#F8FAF6] to-[#EAF3E4]/65 border-b border-[#E5ECE2]">
+      <section className="w-full bg-white border-b border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-9 sm:py-14">
           <Breadcrumb current="Products" />
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6">
@@ -93,7 +93,7 @@ export const ProductsPage: React.FC = () => {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search brand, composition, or specialty..."
                 aria-label="Search pharmaceutical products"
-                className="w-full rounded-full border border-[#DCE6D8] bg-[#F8FAF6] pl-10 pr-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] placeholder:text-[#7A8C80] focus:outline-none focus:border-[#4E7D2A] focus:bg-white transition-colors"
+                className="w-full rounded-full border border-[#DCE6D8] bg-white pl-10 pr-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] placeholder:text-[#7A8C80] focus:outline-none focus:border-[#4E7D2A] transition-colors"
               />
             </div>
 
@@ -109,7 +109,7 @@ export const ProductsPage: React.FC = () => {
                   className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
                     selectedForm === form
                       ? 'bg-[#0E3A23] text-white'
-                      : 'bg-[#F8FAF6] text-[#3D5245] border border-[#E5ECE2] hover:border-[#4E7D2A]/50'
+                      : 'bg-white text-[#3D5245] border border-[#E5ECE2] hover:border-[#4E7D2A]/50'
                   }`}
                 >
                   {form}
@@ -265,7 +265,7 @@ export const ProductsPage: React.FC = () => {
                 {activeProduct.description}
               </p>
 
-              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-[#F8FAF6] border border-[#E5ECE2] p-4 text-[13px]">
+              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-white border border-[#E5ECE2] p-4 text-[13px]">
                 <div>
                   <dt className="text-[#5A6B60] font-medium">Strength</dt>
                   <dd className="text-[#0E3A23] font-semibold mt-0.5">{activeProduct.strength}</dd>
@@ -284,7 +284,7 @@ export const ProductsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="w-full sm:w-auto min-h-[44px] rounded-full border border-[#DCE6D8] px-5 py-2.5 text-[13.5px] font-semibold text-[#3D5245] hover:bg-[#F8FAF6]"
+                  className="w-full sm:w-auto min-h-[44px] rounded-full border border-[#DCE6D8] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#3D5245] hover:bg-[#F7FAF5]"
                 >
                   Close
                 </button>

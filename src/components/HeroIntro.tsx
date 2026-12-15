@@ -68,13 +68,13 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onComplete }) => {
     <div
       onClick={handleDismiss}
       role="presentation"
-      className={`fixed inset-0 z-[100] overflow-hidden flex items-center justify-center bg-[#F8FAF6] px-6 transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 z-[100] overflow-hidden flex items-center justify-center bg-white px-6 transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Subtle ambient radial sage glow */}
+      {/* Subtle ambient pure-white luminous glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(234,243,228,0.85)_0%,rgba(248,250,246,0)_62%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(234,243,228,0.4)_0%,rgba(255,255,255,0)_60%)]"
         aria-hidden="true"
       />
 

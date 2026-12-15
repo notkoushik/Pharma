@@ -58,7 +58,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header Band */}
-      <section className="w-full bg-gradient-to-br from-white via-[#F8FAF6] to-[#EAF3E4]/65 border-b border-[#E5ECE2]">
+      <section className="w-full bg-white border-b border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-9 sm:py-14">
           <Breadcrumb current="Contact" />
           <div className="max-w-3xl">
@@ -92,7 +92,7 @@ export const ContactPage: React.FC = () => {
                     Our coordination desk has logged your inquiry for{' '}
                     <span className="font-semibold text-[#0E3A23]">{form.organization}</span>.
                   </p>
-                  <div className="mt-5 inline-block rounded-xl bg-[#F8FAF6] border border-[#DCE6D8] px-4 py-2.5 text-[13px] text-[#0E3A23]">
+                  <div className="mt-5 inline-block rounded-xl bg-white border border-[#DCE6D8] px-4 py-2.5 text-[13px] text-[#0E3A23]">
                     Reference ID: <span className="font-bold text-[#4E7D2A]">{submittedRef}</span>
                   </div>
                   <div className="mt-7">
@@ -147,7 +147,7 @@ export const ContactPage: React.FC = () => {
                         value={form.fullName}
                         onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                         placeholder="Dr. Ananya Sharma"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                         required
                       />
                     </div>
@@ -162,7 +162,7 @@ export const ContactPage: React.FC = () => {
                         value={form.organization}
                         onChange={(e) => setForm({ ...form, organization: e.target.value })}
                         placeholder="Metro Care Hospital"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                         required
                       />
                     </div>
@@ -179,7 +179,7 @@ export const ContactPage: React.FC = () => {
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="procurement@metrocare.org"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                         required
                       />
                     </div>
@@ -194,7 +194,7 @@ export const ContactPage: React.FC = () => {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                       />
                     </div>
                   </div>
@@ -208,7 +208,7 @@ export const ContactPage: React.FC = () => {
                         id="organizationType"
                         value={form.organizationType}
                         onChange={(e) => setForm({ ...form, organizationType: e.target.value })}
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                       >
                         <option>Hospital / Clinic</option>
                         <option>Pharmacy / Retail Chain</option>
@@ -227,7 +227,7 @@ export const ContactPage: React.FC = () => {
                         type="text"
                         value={form.interest}
                         onChange={(e) => setForm({ ...form, interest: e.target.value })}
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                       />
                     </div>
                   </div>
@@ -242,7 +242,7 @@ export const ContactPage: React.FC = () => {
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Tell us about your territory, therapeutic portfolio interests, or distribution needs..."
-                      className="w-full rounded-xl border border-[#DCE6D8] bg-[#F8FAF6] px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A] focus:bg-white"
+                      className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                     />
                   </div>
 

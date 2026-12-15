@@ -85,7 +85,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#F8FAF6] border border-[#E5ECE2] text-[#0E3A23] hover:bg-[#EAF3E4] active:scale-95 transition-all"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-[#E5ECE2] text-[#0E3A23] hover:bg-[#EAF3E4]/60 active:scale-95 transition-all"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -137,8 +137,8 @@ export const Navbar: React.FC = () => {
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-[15.5px] transition-all duration-300 ${
                   active
-                    ? 'bg-[#EAF3E4] text-[#0E3A23] font-semibold'
-                    : 'text-[#3D5245] hover:bg-[#F8FAF6] font-medium'
+                    ? 'bg-[#EAF3E4]/70 text-[#0E3A23] font-semibold'
+                    : 'text-[#3D5245] hover:bg-[#F4F8F2] font-medium'
                 }`}
               >
                 <span className="flex items-center gap-3">
