@@ -80,7 +80,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-[#E5ECE2] bg-white p-5 sm:p-9 shadow-2xs">
               {submittedRef ? (
-                <div className="py-8 text-center">
+                <div className="animate-fade-up py-8 text-center">
                   <div className="w-14 h-14 rounded-full bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>

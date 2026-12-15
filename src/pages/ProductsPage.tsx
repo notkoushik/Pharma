@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Info, Search, X } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { Reveal } from '../components/Reveal';
 import {
   PRODUCTS,
   THERAPEUTIC_AREAS,
@@ -172,51 +173,50 @@ export const ProductsPage: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-            {filteredProducts.map((product) => (
-              <div
-                key={product.id}
-                className="group rounded-2xl border border-[#E5ECE2] bg-white overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-md transition-all flex flex-col"
-              >
-                <div className="bg-[#F4F7F2] h-44 sm:h-auto sm:aspect-[4/3] relative overflow-hidden">
-                  <img
-                    src="/images/product-box.jpg"
-                    alt={`${product.name} packaging`}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                  <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A] border border-[#E5ECE2]">
-                    {product.areaName}
-                  </span>
-                  <span className="absolute top-3 right-3 rounded-full bg-[#0E3A23] px-2.5 py-1 text-[11px] font-semibold text-white">
-                    {product.dosageForm}
-                  </span>
-                </div>
-
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h2 className="text-[17px] sm:text-[17.5px] font-bold text-[#0E3A23]">
-                      {product.name}
-                    </h2>
-                    <p className="mt-1 text-[13px] font-medium text-[#4E7D2A]">
-                      {product.genericName}
-                    </p>
-                    <p className="mt-2 text-[13.5px] text-[#4A5D52] leading-relaxed">
-                      {product.description}
-                    </p>
+            {filteredProducts.map((product, idx) => (
+              <Reveal key={product.id} delay={(idx % 4) * 70}>
+                <div className="h-full group rounded-2xl border border-[#E5ECE2] bg-white overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                  <div className="bg-[#F4F7F2] h-44 sm:h-auto sm:aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/images/product-box.jpg"
+                      alt={`${product.name} packaging`}
+                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                    <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A] border border-[#E5ECE2]">
+                      {product.areaName}
+                    </span>
+                    <span className="absolute top-3 right-3 rounded-full bg-[#0E3A23] px-2.5 py-1 text-[11px] font-semibold text-white">
+                      {product.dosageForm}
+                    </span>
                   </div>
 
-                  <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#EDF2EA] flex items-center justify-between gap-3">
-                    <span className="text-[12px] text-[#5A6B60]">Pack: {product.packSize}</span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveProduct(product)}
-                      className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0E3A23] hover:text-[#4E7D2A] transition-colors py-1"
-                    >
-                      <span>View Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h2 className="text-[17px] sm:text-[17.5px] font-bold text-[#0E3A23]">
+                        {product.name}
+                      </h2>
+                      <p className="mt-1 text-[13px] font-medium text-[#4E7D2A]">
+                        {product.genericName}
+                      </p>
+                      <p className="mt-2 text-[13.5px] text-[#4A5D52] leading-relaxed">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#EDF2EA] flex items-center justify-between gap-3">
+                      <span className="text-[12px] text-[#5A6B60]">Pack: {product.packSize}</span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveProduct(product)}
+                        className="group/btn inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0E3A23] hover:text-[#4E7D2A] transition-colors py-1"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         )}
@@ -225,14 +225,14 @@ export const ProductsPage: React.FC = () => {
       {/* Product Specification Modal (Bottom sheet on mobile, centered dialog on sm+) */}
       {activeProduct && (
         <div
-          className="fixed inset-0 z-50 bg-[#0E3A23]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="animate-modal-backdrop fixed inset-0 z-50 bg-[#0E3A23]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="product-modal-title"
           onClick={closeModal}
         >
           <div
-            className="w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white border border-[#DCE6D8] shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto"
+            className="animate-modal-sheet w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white border border-[#DCE6D8] shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#F4F7F2] h-44 sm:h-52 relative overflow-hidden border-b border-[#E5ECE2]">

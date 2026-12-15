@@ -16,6 +16,16 @@
     background-color: #F8FAF6;
     color: #0E3A23;
   }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -24,4 +34,231 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Smooth page and panel transitions */
+@keyframes glintPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glintFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glintModalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glintModalSheet {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* GP Thread-to-Formed-Logo Intro Animations */
+@keyframes gpThreadDraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.25;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes gpThreadAccentDraw {
+  0% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes gpFillBloom {
+  0% {
+    fill-opacity: 0;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes gpStrokeSettle {
+  0% {
+    stroke-opacity: 1;
+  }
+  65% {
+    stroke-opacity: 0.9;
+  }
+  100% {
+    stroke-opacity: 0;
+  }
+}
+
+@keyframes gpMarkSettle {
+  0% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gpNameReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes gpRuleExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: glintPageEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-up {
+  animation: glintFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-backdrop {
+  animation: glintModalBackdrop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-sheet {
+  animation: glintModalSheet 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gp-mark-settle {
+  animation: gpMarkSettle 1050ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gp-thread-main {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation:
+    gpThreadDraw 950ms cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    gpStrokeSettle 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gp-thread-inner {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation:
+    gpThreadDraw 850ms cubic-bezier(0.4, 0, 0.2, 1) 180ms forwards,
+    gpStrokeSettle 1150ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+.gp-thread-accent {
+  stroke-dasharray: 100;
+  stroke-dashoffset: -100;
+  animation: gpThreadAccentDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+.gp-fill-outer {
+  fill-opacity: 0;
+  animation: gpFillBloom 520ms cubic-bezier(0.22, 1, 0.36, 1) 760ms forwards;
+}
+
+.gp-fill-inner {
+  fill-opacity: 0;
+  animation: gpFillBloom 520ms cubic-bezier(0.22, 1, 0.36, 1) 860ms forwards;
+}
+
+.gp-wordmark-title {
+  opacity: 0;
+  animation: gpNameReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) 920ms forwards;
+}
+
+.gp-wordmark-subtitle {
+  opacity: 0;
+  animation: gpNameReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms forwards;
+}
+
+.gp-rule-expand {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: gpRuleExpand 580ms cubic-bezier(0.22, 1, 0.36, 1) 1140ms forwards;
+}
+
+.gp-tagline-reveal {
+  opacity: 0;
+  animation: gpNameReveal 540ms cubic-bezier(0.22, 1, 0.36, 1) 1240ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-page-enter,
+  .animate-fade-up,
+  .animate-modal-backdrop,
+  .animate-modal-sheet,
+  .gp-mark-settle,
+  .gp-thread-main,
+  .gp-thread-inner,
+  .gp-thread-accent,
+  .gp-fill-outer,
+  .gp-fill-inner,
+  .gp-wordmark-title,
+  .gp-wordmark-subtitle,
+  .gp-rule-expand,
+  .gp-tagline-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    fill-opacity: 1 !important;
+    stroke-opacity: 0 !important;
+  }
 }

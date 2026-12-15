@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Flag, Layers, Target } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { Reveal } from '../components/Reveal';
 import { JOURNEY_MILESTONES } from '../data/pharmaData';
 
 const PILLARS = [
@@ -95,23 +96,22 @@ export const AboutPage: React.FC = () => {
       <section className="w-full bg-white border-y border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-            {PILLARS.map(({ title, description, Icon }) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-[#E5ECE2] bg-[#F8FAF6]/75 p-5 sm:p-8 hover:border-[#4E7D2A]/50 transition-colors"
-              >
-                <div className="flex items-center gap-3.5 md:block">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.7} />
+            {PILLARS.map(({ title, description, Icon }, idx) => (
+              <Reveal key={title} delay={idx * 90}>
+                <div className="h-full rounded-2xl border border-[#E5ECE2] bg-[#F8FAF6]/75 p-5 sm:p-8 hover:border-[#4E7D2A]/50 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300">
+                  <div className="flex items-center gap-3.5 md:block">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.7} />
+                    </div>
+                    <h3 className="md:mt-5 text-[17.5px] sm:text-[19px] font-bold text-[#0E3A23]">
+                      {title}
+                    </h3>
                   </div>
-                  <h3 className="md:mt-5 text-[17.5px] sm:text-[19px] font-bold text-[#0E3A23]">
-                    {title}
-                  </h3>
+                  <p className="mt-3 md:mt-2.5 text-[14px] sm:text-[14.5px] text-[#4A5D52] leading-relaxed">
+                    {description}
+                  </p>
                 </div>
-                <p className="mt-3 md:mt-2.5 text-[14px] sm:text-[14.5px] text-[#4A5D52] leading-relaxed">
-                  {description}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -172,7 +172,10 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-6 sm:mt-8 rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 sm:gap-6 shadow-2xs">
+        <div
+          key={activeMilestone.id}
+          className="animate-fade-up mt-6 sm:mt-8 rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 sm:gap-6 shadow-2xs"
+        >
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-[#EAF3E4] px-3 py-1 text-[11.5px] font-semibold text-[#0E3A23]">
               {activeMilestone.stage} &middot; {activeMilestone.period}

@@ -17,7 +17,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAF6] text-[#0E3A23] w-full">
       <Navbar />
-      <main className="flex-1 w-full">{children}</main>
+      <main className="flex-1 w-full">
+        <div key={pathname} className="animate-page-enter w-full">
+          {children}
+        </div>
+      </main>
       <Footer />
     </div>
   );

@@ -92,7 +92,10 @@ export const TherapeuticAreasPage: React.FC = () => {
         </div>
 
         {/* Active Therapeutic Area Detail Panel */}
-        <div className="mt-6 sm:mt-8 rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-10 shadow-2xs">
+        <div
+          key={activeArea.id}
+          className="animate-fade-up mt-6 sm:mt-8 rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-10 shadow-2xs"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#EAF3E4] px-3.5 py-1 text-[12px] font-semibold text-[#0E3A23]">
