@@ -376,7 +376,7 @@ export const HomePage: React.FC = () => {
                   to={`/products?highlight=${product.id}`}
                   className="group rounded-2xl border border-[#E5ECE2] bg-white overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-md hover:-translate-y-1 active:scale-[0.99] transition-all duration-300 flex flex-row sm:flex-col items-center sm:items-stretch h-full"
                 >
-                  <div className="bg-[#F4F7F2] w-28 h-24 sm:w-full sm:h-auto sm:aspect-[4/3] overflow-hidden relative shrink-0">
+                  <div className="bg-white w-28 h-24 sm:w-full sm:h-auto sm:aspect-[4/3] overflow-hidden relative shrink-0 border-r sm:border-r-0 sm:border-b border-[#EDF2EA]">
                     <img
                       src="/images/product-box.jpg"
                       alt={`${product.name} pharmaceutical packaging`}

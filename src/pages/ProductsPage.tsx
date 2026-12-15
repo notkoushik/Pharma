@@ -127,8 +127,8 @@ export const ProductsPage: React.FC = () => {
               onClick={() => setSelectedArea('all')}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
                 selectedArea === 'all'
-                  ? 'bg-[#4E7D2A] text-white'
-                  : 'bg-[#EAF3E4]/65 text-[#0E3A23] hover:bg-[#EAF3E4]'
+                  ? 'bg-[#4E7D2A] text-white border border-[#4E7D2A]'
+                  : 'bg-white text-[#0E3A23] border border-[#E5ECE2] hover:border-[#4E7D2A]/50'
               }`}
             >
               All Areas
@@ -140,8 +140,8 @@ export const ProductsPage: React.FC = () => {
                 onClick={() => setSelectedArea(area.id)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
                   selectedArea === area.id
-                    ? 'bg-[#4E7D2A] text-white'
-                    : 'bg-[#EAF3E4]/65 text-[#0E3A23] hover:bg-[#EAF3E4]'
+                    ? 'bg-[#4E7D2A] text-white border border-[#4E7D2A]'
+                    : 'bg-white text-[#0E3A23] border border-[#E5ECE2] hover:border-[#4E7D2A]/50'
                 }`}
               >
                 {area.name}
@@ -176,7 +176,7 @@ export const ProductsPage: React.FC = () => {
             {filteredProducts.map((product, idx) => (
               <Reveal key={product.id} delay={(idx % 4) * 70}>
                 <div className="h-full group rounded-2xl border border-[#E5ECE2] bg-white overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                  <div className="bg-[#F4F7F2] h-44 sm:h-auto sm:aspect-[4/3] relative overflow-hidden">
+                  <div className="bg-white h-44 sm:h-auto sm:aspect-[4/3] relative overflow-hidden border-b border-[#EDF2EA]">
                     <img
                       src="/images/product-box.jpg"
                       alt={`${product.name} packaging`}
@@ -235,7 +235,7 @@ export const ProductsPage: React.FC = () => {
             className="animate-modal-sheet w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white border border-[#DCE6D8] shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#F4F7F2] h-44 sm:h-52 relative overflow-hidden border-b border-[#E5ECE2]">
+            <div className="bg-white h-44 sm:h-52 relative overflow-hidden border-b border-[#E5ECE2]">
               <img
                 src="/images/product-box.jpg"
                 alt={`${activeProduct.name} packaging`}

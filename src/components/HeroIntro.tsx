@@ -72,12 +72,6 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onComplete }) => {
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Subtle ambient pure-white luminous glow */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(234,243,228,0.4)_0%,rgba(255,255,255,0)_60%)]"
-        aria-hidden="true"
-      />
-
       <div
         className={`relative z-10 flex flex-col items-center transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           exiting ? 'scale-[1.015]' : 'scale-100'
