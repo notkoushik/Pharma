@@ -290,10 +290,10 @@ export const ProductsPage: React.FC = () => {
                 </button>
                 <Link
                   to={`/contact?product=${encodeURIComponent(activeProduct.name)}`}
-                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#144D2F]"
+                  className="btn-sheen group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#144D2F]"
                 >
                   <span>Request Trade Inquiry</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>

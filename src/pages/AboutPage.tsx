@@ -24,8 +24,12 @@ const PILLARS = [
 
 export const AboutPage: React.FC = () => {
   const [activeStageId, setActiveStageId] = useState(JOURNEY_MILESTONES[0].id);
-  const activeMilestone =
-    JOURNEY_MILESTONES.find((m) => m.id === activeStageId) ?? JOURNEY_MILESTONES[0];
+  const activeIndex = Math.max(
+    0,
+    JOURNEY_MILESTONES.findIndex((m) => m.id === activeStageId)
+  );
+  const activeMilestone = JOURNEY_MILESTONES[activeIndex] ?? JOURNEY_MILESTONES[0];
+  const progressPercent = (activeIndex / Math.max(1, JOURNEY_MILESTONES.length - 1)) * 100;
 
   return (
     <div className="w-full">
@@ -58,9 +62,9 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Our Story */}
-      <section className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
+      <section className="w-full overflow-hidden px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
-          <div className="lg:col-span-6">
+          <Reveal variant="left" className="lg:col-span-6">
             <p className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#4E7D2A] mb-1.5 sm:mb-2">
               Our Story
             </p>
@@ -78,17 +82,17 @@ export const AboutPage: React.FC = () => {
               scientific engagement, we support clinicians, pharmacies, and hospital systems in
               delivering consistent patient care.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#E5ECE2] shadow-xs bg-white">
+          <Reveal variant="scale" delay={120} className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-[#E5ECE2] shadow-xs bg-white group">
               <img
                 src="/images/handshake-partnership.jpg"
                 alt="Pharmaceutical industry partners shaking hands"
-                className="w-full h-[220px] sm:h-[320px] object-cover"
+                className="w-full h-[220px] sm:h-[320px] object-cover transition-transform duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -130,28 +134,36 @@ export const AboutPage: React.FC = () => {
 
         <div className="relative">
           <div
-            className="hidden sm:block absolute top-4 left-[8%] right-[8%] h-[2px] bg-[#C8D9C0]"
+            className="hidden sm:block absolute top-4 left-[12.5%] right-[12.5%] h-[2px] bg-[#DCE6D8] overflow-hidden rounded-full"
             aria-hidden="true"
-          />
+          >
+            <div
+              style={{ width: `${progressPercent}%` }}
+              className="h-full bg-[#4E7D2A] transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 relative z-10">
             {JOURNEY_MILESTONES.map((milestone, index) => {
               const isActive = milestone.id === activeStageId;
+              const isCompleted = index < activeIndex;
               return (
                 <button
                   key={milestone.id}
                   type="button"
                   onClick={() => setActiveStageId(milestone.id)}
-                  className={`group flex flex-col items-center text-center focus:outline-none rounded-xl sm:rounded-none p-3 sm:p-0 border sm:border-0 transition-colors ${
+                  className={`group flex flex-col items-center text-center focus:outline-none rounded-xl sm:rounded-none p-3 sm:p-0 border sm:border-0 transition-all duration-300 ${
                     isActive
                       ? 'bg-[#EAF3E4]/65 border-[#4E7D2A]/50 sm:bg-transparent'
                       : 'bg-white border-[#E5ECE2] sm:bg-transparent'
                   }`}
                 >
                   <span
-                    className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-[12px] font-bold transition-all ${
+                    className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-[12px] font-bold transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
-                        ? 'bg-[#0E3A23] border-[#0E3A23] text-white sm:scale-110 shadow-xs'
-                        : 'bg-white border-[#4E7D2A] text-[#4E7D2A] group-hover:bg-[#EAF3E4]'
+                        ? 'bg-[#0E3A23] border-[#0E3A23] text-white sm:scale-115 ring-4 ring-[#EAF3E4] shadow-xs'
+                        : isCompleted
+                          ? 'bg-[#4E7D2A] border-[#4E7D2A] text-white'
+                          : 'bg-white border-[#4E7D2A] text-[#4E7D2A] group-hover:bg-[#EAF3E4]'
                     }`}
                   >
                     {index + 1}

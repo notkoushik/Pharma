@@ -23,7 +23,7 @@
   select,
   textarea {
     transition-property: color, background-color, border-color, box-shadow, transform, opacity;
-    transition-duration: 280ms;
+    transition-duration: 300ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
@@ -36,11 +36,11 @@
   scrollbar-width: none;
 }
 
-/* Smooth page and panel transitions */
+/* Smooth page, panel, and micro-flow transitions */
 @keyframes glintPageEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -76,6 +76,49 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+/* Continuous organic botanical & supply-network flow animations */
+@keyframes botanicalFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6px, 8px, 0) scale(1.025);
+  }
+}
+
+@keyframes flowDash {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes beaconRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes approachAmbientGlow {
+  0% {
+    transform: translate3d(-8%, -6%, 0) scale(1);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(10%, 8%, 0) scale(1.16);
+    opacity: 0.45;
   }
 }
 
@@ -163,7 +206,7 @@
 }
 
 .animate-page-enter {
-  animation: glintPageEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: glintPageEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-fade-up {
@@ -175,7 +218,47 @@
 }
 
 .animate-modal-sheet {
-  animation: glintModalSheet 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: glintModalSheet 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-botanical-float {
+  animation: botanicalFloat 9s ease-in-out infinite;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 12 10;
+  animation: flowDash 18s linear infinite;
+}
+
+.animate-beacon-ring {
+  animation: beaconRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-approach-glow {
+  animation: approachAmbientGlow 11s ease-in-out infinite alternate;
+}
+
+/* Silky diagonal sheen sweep on primary buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-115%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: translateX(115%) skewX(-18deg);
 }
 
 .gp-mark-settle {
@@ -244,6 +327,10 @@
   .animate-fade-up,
   .animate-modal-backdrop,
   .animate-modal-sheet,
+  .animate-botanical-float,
+  .animate-flow-dash,
+  .animate-beacon-ring,
+  .animate-approach-glow,
   .gp-mark-settle,
   .gp-thread-main,
   .gp-thread-inner,

@@ -248,7 +248,7 @@ export const ContactPage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center rounded-full bg-[#0E3A23] px-7 py-3 text-[14.5px] font-semibold text-white hover:bg-[#144D2F] transition-colors"
+                    className="btn-sheen w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center rounded-full bg-[#0E3A23] px-7 py-3 text-[14.5px] font-semibold text-white hover:bg-[#144D2F] active:scale-[0.98] transition-all"
                   >
                     Submit Inquiry
                   </button>

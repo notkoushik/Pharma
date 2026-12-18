@@ -4,14 +4,14 @@ interface RevealProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
-  direction?: 'up' | 'none';
+  variant?: 'up' | 'scale' | 'left' | 'right' | 'none';
 }
 
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
   className = '',
-  direction = 'up',
+  variant = 'up',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -37,21 +37,37 @@ export const Reveal: React.FC<RevealProps> = ({
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  const hiddenTransform = direction === 'up' ? 'translate-y-5' : 'translate-y-0';
+  const hiddenState = (() => {
+    switch (variant) {
+      case 'scale':
+        return 'opacity-0 scale-[0.96] translate-y-3';
+      case 'left':
+        return 'opacity-0 -translate-x-5';
+      case 'right':
+        return 'opacity-0 translate-x-5';
+      case 'none':
+        return 'opacity-0';
+      case 'up':
+      default:
+        return 'opacity-0 translate-y-5';
+    }
+  })();
+
+  const durationClass = variant === 'scale' ? 'duration-900' : 'duration-750';
 
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible ? 'opacity-100 translate-y-0' : `opacity-0 ${hiddenTransform}`
+      className={`transition-all ${durationClass} ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        visible ? 'opacity-100 translate-x-0 translate-y-0 scale-100' : hiddenState
       } ${className}`}
     >
       {children}

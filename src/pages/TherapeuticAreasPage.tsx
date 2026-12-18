@@ -116,8 +116,12 @@ export const TherapeuticAreasPage: React.FC = () => {
                     Clinical Focus
                   </h4>
                   <ul className="mt-2.5 sm:mt-3 space-y-2 text-[13.5px] sm:text-[14px] text-[#3D5245]">
-                    {activeArea.clinicalFocus.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                    {activeArea.clinicalFocus.map((item, idx) => (
+                      <li
+                        key={item}
+                        style={{ animationDelay: `${idx * 65}ms` }}
+                        className="animate-fade-up flex items-start gap-2"
+                      >
                         <CheckCircle2 className="w-4 h-4 text-[#4E7D2A] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -130,8 +134,12 @@ export const TherapeuticAreasPage: React.FC = () => {
                     Dosage Formulations
                   </h4>
                   <ul className="mt-2.5 sm:mt-3 space-y-2 text-[13.5px] sm:text-[14px] text-[#3D5245]">
-                    {activeArea.formulations.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                    {activeArea.formulations.map((item, idx) => (
+                      <li
+                        key={item}
+                        style={{ animationDelay: `${(idx + 1) * 65}ms` }}
+                        className="animate-fade-up flex items-start gap-2"
+                      >
                         <PackageCheck className="w-4 h-4 text-[#4E7D2A] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -162,11 +170,12 @@ export const TherapeuticAreasPage: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                {areaProducts.map((product) => (
+                {areaProducts.map((product, idx) => (
                   <Link
                     key={product.id}
                     to={`/products?highlight=${product.id}`}
-                    className="block rounded-xl bg-white border border-[#E5ECE2] p-3.5 sm:p-4 hover:border-[#4E7D2A]/50 transition-colors"
+                    style={{ animationDelay: `${idx * 80}ms` }}
+                    className="animate-fade-up block rounded-xl bg-white border border-[#E5ECE2] p-3.5 sm:p-4 hover:border-[#4E7D2A]/50 hover:-translate-y-0.5 hover:shadow-sm transition-all"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -189,10 +198,10 @@ export const TherapeuticAreasPage: React.FC = () => {
               <div className="mt-5">
                 <Link
                   to={`/contact?area=${activeArea.id}`}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#144D2F] transition-colors"
+                  className="btn-sheen group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#144D2F] transition-all"
                 >
                   <span>Inquire About {activeArea.name} Supply</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
