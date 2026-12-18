@@ -132,7 +132,7 @@ export const HomePage: React.FC = () => {
                 </Link>
                 <Link
                   to="/products"
-                  className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center rounded-full border border-[#0E3A23]/30 bg-white px-7 py-3 text-[14.5px] font-semibold text-[#0E3A23] hover:border-[#0E3A23] hover:bg-[#EAF3E4]/50 active:scale-[0.98] transition-all"
+                  className="glass-surface w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center rounded-full px-7 py-3 text-[14.5px] font-semibold text-[#0E3A23] hover:border-[#4E7D2A]/50 hover:shadow-md active:scale-[0.98] transition-all"
                 >
                   Explore Products
                 </Link>
@@ -156,6 +156,16 @@ export const HomePage: React.FC = () => {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/45 via-transparent to-transparent hidden lg:block"
                   aria-hidden="true"
                 />
+                {/* Frosted glass trust chip over hero photography */}
+                <div className="glass-pill hidden sm:inline-flex items-center gap-2.5 rounded-full px-4 py-2 absolute bottom-5 left-5 lg:bottom-7 lg:left-7 z-20">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="animate-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#4E7D2A]" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4E7D2A]" />
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#0E3A23] tracking-tight">
+                    WHO-GMP Partner Network
+                  </span>
+                </div>
                 <svg
                   className="pointer-events-none lg:hidden absolute right-0 bottom-0 w-24 h-24 text-[#4E7D2A]"
                   viewBox="0 0 100 100"
@@ -306,7 +316,7 @@ export const HomePage: React.FC = () => {
                 <div className="mt-5 sm:mt-6">
                   <Link
                     to="/therapeutic-areas"
-                    className="btn-sheen group/btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-white hover:text-[#0E3A23] active:scale-[0.98] transition-all"
+                    className="glass-dark btn-sheen group/btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-white hover:text-[#0E3A23] active:scale-[0.98] transition-all"
                   >
                     <span>Explore Therapeutic Areas</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -415,7 +425,7 @@ export const HomePage: React.FC = () => {
               <Reveal key={product.id} delay={idx * 100}>
                 <Link
                   to={`/products?highlight=${product.id}`}
-                  className="group rounded-2xl border border-[#E5ECE2] bg-white overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.99] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-row sm:flex-col items-center sm:items-stretch h-full"
+                  className="glass-surface group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.99] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-row sm:flex-col items-center sm:items-stretch h-full"
                 >
                   <div className="bg-white w-28 h-24 sm:w-full sm:h-auto sm:aspect-[4/3] overflow-hidden relative shrink-0 border-r sm:border-r-0 sm:border-b border-[#EDF2EA]">
                     <img
@@ -423,7 +433,7 @@ export const HomePage: React.FC = () => {
                       alt={`${product.name} pharmaceutical packaging`}
                       className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
-                    <span className="hidden sm:inline-block absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A] border border-[#E5ECE2]">
+                    <span className="glass-pill hidden sm:inline-block absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A]">
                       {product.areaName}
                     </span>
                   </div>

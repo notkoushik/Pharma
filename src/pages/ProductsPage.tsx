@@ -83,7 +83,7 @@ export const ProductsPage: React.FC = () => {
 
       {/* Filters & Catalog */}
       <section className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-8 sm:py-12">
-        <div className="rounded-2xl bg-white border border-[#E5ECE2] p-4 sm:p-5 mb-6 sm:mb-8 space-y-3.5 sm:space-y-4">
+        <div className="glass-surface rounded-2xl p-4 sm:p-5 mb-6 sm:mb-8 space-y-3.5 sm:space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
             <div className="relative flex-1 lg:max-w-md">
               <Search className="w-4 h-4 text-[#5A6B60] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -175,14 +175,14 @@ export const ProductsPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             {filteredProducts.map((product, idx) => (
               <Reveal key={product.id} delay={(idx % 4) * 70}>
-                <div className="h-full group rounded-2xl border border-[#E5ECE2] bg-white overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div className="glass-surface h-full group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
                   <div className="bg-white h-44 sm:h-auto sm:aspect-[4/3] relative overflow-hidden border-b border-[#EDF2EA]">
                     <img
                       src="/images/product-box.jpg"
                       alt={`${product.name} packaging`}
                       className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     />
-                    <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A] border border-[#E5ECE2]">
+                    <span className="glass-pill absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A]">
                       {product.areaName}
                     </span>
                     <span className="absolute top-3 right-3 rounded-full bg-[#0E3A23] px-2.5 py-1 text-[11px] font-semibold text-white">
@@ -232,7 +232,7 @@ export const ProductsPage: React.FC = () => {
           onClick={closeModal}
         >
           <div
-            className="animate-modal-sheet w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white border border-[#DCE6D8] shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto"
+            className="animate-modal-sheet w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white/95 backdrop-blur-xl backdrop-saturate-150 border border-[#DCE6D8] shadow-[0_24px_60px_-15px_rgba(14,58,35,0.22),inset_0_1px_0_rgba(255,255,255,1)] overflow-hidden max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-white h-44 sm:h-52 relative overflow-hidden border-b border-[#E5ECE2]">

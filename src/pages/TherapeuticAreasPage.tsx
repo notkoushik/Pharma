@@ -94,7 +94,7 @@ export const TherapeuticAreasPage: React.FC = () => {
         {/* Active Therapeutic Area Detail Panel */}
         <div
           key={activeArea.id}
-          className="animate-fade-up mt-6 sm:mt-8 rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-10 shadow-2xs"
+          className="glass-surface animate-fade-up mt-6 sm:mt-8 rounded-2xl p-5 sm:p-10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
             <div className="lg:col-span-7">

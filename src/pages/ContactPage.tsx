@@ -78,7 +78,7 @@ export const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10">
           {/* Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#E5ECE2] bg-white p-5 sm:p-9 shadow-2xs">
+            <div className="glass-surface rounded-2xl p-5 sm:p-9">
               {submittedRef ? (
                 <div className="animate-fade-up py-8 text-center">
                   <div className="w-14 h-14 rounded-full bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center mx-auto">
@@ -313,7 +313,7 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-6">
+            <div className="glass-surface rounded-2xl p-5 sm:p-6">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />

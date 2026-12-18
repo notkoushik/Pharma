@@ -102,7 +102,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {PILLARS.map(({ title, description, Icon }, idx) => (
               <Reveal key={title} delay={idx * 90}>
-                <div className="h-full rounded-2xl border border-[#E5ECE2] bg-white p-5 sm:p-8 hover:border-[#4E7D2A]/50 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300">
+                <div className="glass-surface h-full rounded-2xl p-5 sm:p-8 hover:border-[#4E7D2A]/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                   <div className="flex items-center gap-3.5 md:block">
                     <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.7} />
@@ -186,7 +186,7 @@ export const AboutPage: React.FC = () => {
 
         <div
           key={activeMilestone.id}
-          className="animate-fade-up mt-6 sm:mt-8 rounded-2xl border border-[#DCE6D8] bg-white p-5 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 sm:gap-6 shadow-2xs"
+          className="glass-surface animate-fade-up mt-6 sm:mt-8 rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 sm:gap-6"
         >
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-[#EAF3E4] px-3 py-1 text-[11.5px] font-semibold text-[#0E3A23]">

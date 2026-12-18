@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5ECE2] transition-colors duration-300">
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-[#E5ECE2]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_24px_-12px_rgba(14,58,35,0.08)] transition-colors duration-300">
       <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
         <div className="h-[64px] sm:h-[74px] flex items-center justify-between gap-4">
           <Link
@@ -159,7 +159,7 @@ export const Navbar: React.FC = () => {
 
       <div
         aria-hidden={!mobileOpen}
-        className={`lg:hidden fixed inset-x-0 top-[64px] sm:top-[74px] z-50 border-t border-[#E5ECE2] bg-white px-4 pb-6 pt-3 shadow-xl max-h-[calc(100vh-64px)] overflow-y-auto transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`lg:hidden fixed inset-x-0 top-[64px] sm:top-[74px] z-50 border-t border-[#E5ECE2] bg-white/92 backdrop-blur-xl backdrop-saturate-150 px-4 pb-6 pt-3 shadow-xl max-h-[calc(100vh-64px)] overflow-y-auto transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobileOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-3 pointer-events-none'
