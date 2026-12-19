@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Building2, CheckCircle2, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { THERAPEUTIC_AREAS } from '../data/pharmaData';
 
@@ -193,7 +193,7 @@ export const ContactPage: React.FC = () => {
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="+91 98765 43210"
+                        placeholder="Enter your contact number"
                         className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                       />
                     </div>
@@ -260,7 +260,7 @@ export const ContactPage: React.FC = () => {
           {/* Office & Desk Cards */}
           <div className="lg:col-span-5 space-y-5">
             <div className="rounded-2xl bg-[#0E3A23] text-white p-6 sm:p-7 shadow-sm">
-              <h2 className="text-[19px] sm:text-[20px] font-bold">Glint Pharmaceuticals HQ</h2>
+              <h2 className="text-[19px] sm:text-[20px] font-bold">Glint Pharmaceuticals</h2>
               <p className="mt-2 text-[13.5px] sm:text-[14px] text-white/80 leading-relaxed">
                 Dedicated pharmaceutical marketing, regulatory documentation, and supply-chain
                 coordination.
@@ -270,20 +270,27 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#9BC47D] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold">Corporate Office</p>
-                    <p className="text-white/80">
-                      Tower B, Life Sciences Business Park, Pharma Corridor, Bengaluru 560099
+                    <p className="font-semibold">Registered &amp; Corporate Office</p>
+                    <p className="text-white/85 leading-relaxed mt-0.5">
+                      D.No : 6-1/10, Sai Ram Nagar Colony,
+                      <br />
+                      Kistareddypet, Ameenpur, Patancheruvu,
+                      <br />
+                      Sangareddy, Hyderabad &ndash; 502032.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-[#9BC47D] shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-[#9BC47D] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold">Central Distribution Hub</p>
-                    <p className="text-white/80">
-                      GDP-Compliant Cold-Chain &amp; Logistics Center, Plot 14, MedTech Zone
-                    </p>
+                    <p className="font-semibold">Contact Number</p>
+                    <a
+                      href="tel:+918688353005"
+                      className="inline-block text-white/90 hover:text-white hover:underline underline-offset-4 mt-0.5"
+                    >
+                      +91 8688353005
+                    </a>
                   </div>
                 </div>
 
@@ -291,15 +298,12 @@ export const ContactPage: React.FC = () => {
                   <Mail className="w-4 h-4 text-[#9BC47D] shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold">Trade &amp; Medical Desk</p>
-                    <p className="text-white/80">contact@glintpharma.com</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#9BC47D] shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold">Distribution Support</p>
-                    <p className="text-white/80">+91 (80) 4120 8800</p>
+                    <a
+                      href="mailto:contact@glintpharma.com"
+                      className="inline-block text-white/90 hover:text-white hover:underline underline-offset-4 mt-0.5"
+                    >
+                      contact@glintpharma.com
+                    </a>
                   </div>
                 </div>
 
@@ -307,7 +311,9 @@ export const ContactPage: React.FC = () => {
                   <Clock className="w-4 h-4 text-[#9BC47D] shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold">Business Hours</p>
-                    <p className="text-white/80">Monday &ndash; Saturday, 9:00 AM &ndash; 6:30 PM IST</p>
+                    <p className="text-white/85 mt-0.5">
+                      Monday &ndash; Saturday, 9:00 AM &ndash; 6:30 PM IST
+                    </p>
                   </div>
                 </div>
               </div>

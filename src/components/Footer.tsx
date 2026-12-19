@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Globe, Linkedin, Mail } from 'lucide-react';
+import { Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { GlintLogo } from './GlintLogo';
 
 const FOOTER_LINKS = [
@@ -36,6 +36,13 @@ export const Footer: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <a
+              href="tel:+918688353005"
+              aria-label="Call Glint Pharmaceuticals"
+              className="w-9 h-9 rounded-full bg-[#EAF3E4] text-[#0E3A23] inline-flex items-center justify-center hover:bg-[#0E3A23] hover:text-white transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
             <Link
               to="/contact"
               aria-label="Contact via Email"
@@ -49,18 +56,41 @@ export const Footer: React.FC = () => {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              aria-label="Glint Pharmaceuticals Global"
+              aria-label="Back to top"
               className="w-9 h-9 rounded-full bg-[#EAF3E4] text-[#0E3A23] inline-flex items-center justify-center hover:bg-[#0E3A23] hover:text-white transition-colors"
             >
               <Globe className="w-4 h-4" />
             </a>
-            <Link
-              to="/about"
-              aria-label="Glint Pharmaceuticals Network"
-              className="w-9 h-9 rounded-full bg-[#EAF3E4] text-[#0E3A23] inline-flex items-center justify-center hover:bg-[#0E3A23] hover:text-white transition-colors"
+          </div>
+        </div>
+
+        {/* Official Registered Address & Direct Contact Row */}
+        <div className="py-4 border-b border-[#EDF2EA] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-[12.5px] sm:text-[13px] text-[#4A5D52]">
+          <div className="flex items-start sm:items-center gap-2">
+            <MapPin className="w-4 h-4 text-[#4E7D2A] shrink-0 mt-0.5 sm:mt-0" />
+            <span>
+              <strong className="font-semibold text-[#0E3A23]">GLINT PHARMACEUTICALS</strong>
+              <span className="mx-1.5 text-[#9BB0A1]">&middot;</span>
+              D.No : 6-1/10, Sai Ram Nagar Colony, Kistareddypet, Ameenpur, Patancheruvu,
+              Sangareddy, Hyderabad &ndash; 502032.
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 shrink-0">
+            <a
+              href="tel:+918688353005"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#0E3A23] hover:text-[#4E7D2A] transition-colors"
             >
-              <Linkedin className="w-4 h-4" />
-            </Link>
+              <Phone className="w-3.5 h-3.5 text-[#4E7D2A]" />
+              <span>8688353005</span>
+            </a>
+            <a
+              href="mailto:contact@glintpharma.com"
+              className="inline-flex items-center gap-1.5 font-medium text-[#3D5245] hover:text-[#0E3A23] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#4E7D2A]" />
+              <span>contact@glintpharma.com</span>
+            </a>
           </div>
         </div>
 
