@@ -238,6 +238,34 @@
   animation: approachAmbientGlow 11s ease-in-out infinite alternate;
 }
 
+/* Smooth About Us rotating showcase animations */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes slideProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 5.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 4.6s linear forwards;
+}
+
 /* Refined high-craft frosted glass finishes on pure white */
 .glass-surface {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.76) 100%);
@@ -360,6 +388,8 @@
   .animate-flow-dash,
   .animate-beacon-ring,
   .animate-approach-glow,
+  .animate-ken-burns,
+  .animate-slide-progress,
   .gp-mark-settle,
   .gp-thread-main,
   .gp-thread-inner,

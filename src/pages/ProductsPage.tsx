@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Info, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Reveal } from '../components/Reveal';
 import {
@@ -63,20 +63,14 @@ export const ProductsPage: React.FC = () => {
       <section className="w-full bg-white border-b border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-9 sm:py-14">
           <Breadcrumb current="Products" />
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6">
-            <div className="max-w-3xl">
-              <h1 className="text-[30px] sm:text-[44px] font-bold text-[#0E3A23] tracking-tight leading-tight">
-                Product Portfolio
-              </h1>
-              <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-                Quality-assured pharmaceutical formulations distributed across Orthopedic, General
-                Surgery, Urology, Nephrology, and General Medicine.
-              </p>
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#DCE6D8] px-3.5 py-2 text-[12px] sm:text-[12.5px] text-[#4A5D52] self-start md:self-auto">
-              <Info className="w-4 h-4 text-[#4E7D2A] shrink-0" />
-              <span>For licensed healthcare &amp; distribution partners</span>
-            </div>
+          <div className="max-w-3xl">
+            <h1 className="text-[30px] sm:text-[44px] font-bold text-[#0E3A23] tracking-tight leading-tight">
+              Product Portfolio
+            </h1>
+            <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
+              Quality-assured pharmaceutical formulations distributed across Orthopedic, General
+              Surgery, Urology, Nephrology, and General Medicine.
+            </p>
           </div>
         </div>
       </section>

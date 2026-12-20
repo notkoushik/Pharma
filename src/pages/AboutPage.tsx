@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Flag, Layers, Target } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Flag, Layers, Target } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Reveal } from '../components/Reveal';
 import { JOURNEY_MILESTONES } from '../data/pharmaData';
@@ -22,8 +22,46 @@ const PILLARS = [
   },
 ];
 
+const SHOWCASE_SLIDES = [
+  {
+    src: '/images/hq-building.jpg',
+    alt: 'Glint Pharmaceuticals corporate headquarters with GP emblem on glass facade',
+    eyebrow: 'Corporate Headquarters',
+    title: 'Built for Healthcare Excellence',
+  },
+  {
+    src: '/images/about-pharma-lab.jpg',
+    alt: 'Pharmaceutical scientists examining sterile flasks in a bright modern laboratory',
+    eyebrow: 'Quality Assurance',
+    title: 'WHO-GMP Verified Formulations',
+  },
+  {
+    src: '/images/about-coldchain-hub.jpg',
+    alt: 'Modern GDP-compliant pharmaceutical cold-chain distribution warehouse',
+    eyebrow: 'Distribution Network',
+    title: 'GDP-Compliant Cold-Chain Logistics',
+  },
+  {
+    src: '/images/about-quality-capsules.jpg',
+    alt: 'Green and white pharmaceutical capsules alongside sterile glass vials',
+    eyebrow: 'Therapeutic Portfolio',
+    title: 'Precision Across Five Specialties',
+  },
+  {
+    src: '/images/about-medical-team.jpg',
+    alt: 'Doctors and clinical pharmacists reviewing patient care plans in a sunlit hospital atrium',
+    eyebrow: 'Medical Collaboration',
+    title: 'Partnering With Healthcare Professionals',
+  },
+];
+
+const SLIDE_INTERVAL_MS = 4600;
+
 export const AboutPage: React.FC = () => {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [activeStageId, setActiveStageId] = useState(JOURNEY_MILESTONES[0].id);
+
   const activeIndex = Math.max(
     0,
     JOURNEY_MILESTONES.findIndex((m) => m.id === activeStageId)
@@ -31,30 +69,162 @@ export const AboutPage: React.FC = () => {
   const activeMilestone = JOURNEY_MILESTONES[activeIndex] ?? JOURNEY_MILESTONES[0];
   const progressPercent = (activeIndex / Math.max(1, JOURNEY_MILESTONES.length - 1)) * 100;
 
+  const nextSlide = useCallback(() => {
+    setActiveSlide((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setActiveSlide((prev) => (prev - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(nextSlide, SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, nextSlide]);
+
+  const currentSlide = SHOWCASE_SLIDES[activeSlide];
+
   return (
     <div className="w-full">
-      {/* Top Split Hero */}
+      {/* Top Split Hero with Rotating Pharma Showcase */}
       <section className="relative overflow-hidden bg-white border-b border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center py-8 sm:py-10 lg:py-0 lg:min-h-[360px]">
-            <div className="lg:col-span-6 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center py-8 sm:py-10 lg:py-0 lg:min-h-[420px]">
+            <div className="lg:col-span-5 lg:py-12">
               <Breadcrumb current="About Us" />
               <h1 className="text-[30px] sm:text-[46px] font-bold text-[#0E3A23] tracking-tight leading-tight">
                 About Us
               </h1>
-              <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed max-w-[500px]">
+              <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed max-w-[480px]">
                 A pharmaceutical marketing and distribution company focused on enhancing access to
                 quality medicines.
               </p>
+
+              {/* Subtle editorial slide indicator summary */}
+              <div className="mt-6 hidden lg:flex items-center gap-3">
+                <div className="flex items-center gap-2">
+                  {SHOWCASE_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`View slide ${idx + 1}: ${slide.title}`}
+                      className={`h-1.5 rounded-full transition-all duration-400 ${
+                        idx === activeSlide
+                          ? 'w-7 bg-[#0E3A23]'
+                          : 'w-2 bg-[#C8D9C0] hover:bg-[#749E3E]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[12px] font-medium text-[#5A6B60] tabular-nums">
+                  0{activeSlide + 1} / 0{SHOWCASE_SLIDES.length}
+                </span>
+              </div>
             </div>
 
-            <div className="lg:col-span-6 lg:self-stretch lg:-mr-14 xl:-mr-20">
-              <div className="h-[210px] sm:h-[300px] lg:h-full rounded-2xl lg:rounded-none lg:rounded-tl-[72px] overflow-hidden border border-[#E5ECE2] lg:border-0">
-                <img
-                  src="/images/hq-building.jpg"
-                  alt="Glint Pharmaceuticals glass corporate headquarters"
-                  className="w-full h-full object-cover"
+            <div className="lg:col-span-7 lg:self-stretch lg:-mr-14 xl:-mr-20">
+              <div
+                className="relative h-[230px] sm:h-[320px] lg:h-full lg:min-h-[420px] rounded-2xl lg:rounded-none lg:rounded-tl-[72px] overflow-hidden border border-[#E5ECE2] lg:border-0 bg-white group"
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Glint Pharmaceuticals medical and facility showcase"
+              >
+                {SHOWCASE_SLIDES.map((slide, idx) => {
+                  const isActive = idx === activeSlide;
+                  return (
+                    <div
+                      key={slide.src}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 transition-all duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive
+                          ? 'opacity-100 translate-x-0 z-10'
+                          : 'opacity-0 translate-x-4 pointer-events-none z-0'
+                      }`}
+                    >
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        className={`w-full h-full object-cover ${
+                          isActive ? 'animate-ken-burns' : ''
+                        }`}
+                      />
+                    </div>
+                  );
+                })}
+
+                {/* Soft bottom gradient for crisp caption legibility */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0E3A23]/50 via-[#0E3A23]/15 to-transparent z-20"
+                  aria-hidden="true"
                 />
+
+                {/* Glass caption pill & arrows */}
+                <div className="absolute inset-x-3.5 bottom-3.5 sm:inset-x-5 sm:bottom-5 z-30 flex items-end justify-between gap-3">
+                  <div
+                    key={currentSlide.src}
+                    className="glass-pill animate-fade-up rounded-xl sm:rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 max-w-[78%]"
+                  >
+                    <p className="text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#4E7D2A]">
+                      {currentSlide.eyebrow}
+                    </p>
+                    <p className="text-[13px] sm:text-[14.5px] font-semibold text-[#0E3A23] leading-snug">
+                      {currentSlide.title}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={prevSlide}
+                      aria-label="Previous showcase image"
+                      className="glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full inline-flex items-center justify-center text-[#0E3A23] hover:bg-white active:scale-95 transition-all"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextSlide}
+                      aria-label="Next showcase image"
+                      className="glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full inline-flex items-center justify-center text-[#0E3A23] hover:bg-white active:scale-95 transition-all"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Auto-advance progress bar along bottom edge */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/30 z-30"
+                  aria-hidden="true"
+                >
+                  {!isPaused && (
+                    <div
+                      key={activeSlide}
+                      className="animate-slide-progress h-full w-full bg-[#749E3E]"
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Mobile / tablet dots below carousel */}
+              <div className="mt-3 flex lg:hidden items-center justify-center gap-2">
+                {SHOWCASE_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`View slide ${idx + 1}: ${slide.title}`}
+                    className={`h-1.5 rounded-full transition-all duration-400 ${
+                      idx === activeSlide
+                        ? 'w-7 bg-[#0E3A23]'
+                        : 'w-2 bg-[#C8D9C0] hover:bg-[#749E3E]'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
