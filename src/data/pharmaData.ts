@@ -21,11 +21,12 @@ export interface ProductItem {
   genericName: string;
   areaId: TherapeuticAreaId;
   areaName: string;
-  dosageForm: 'Tablets' | 'Capsules' | 'Oral Suspension' | 'Gel / Topical' | 'Sterile Vial';
+  dosageForm: 'Tablets' | 'Capsules' | 'Gel / Topical' | 'Oral Suspension' | 'Sterile Vial';
   strength: string;
   packSize: string;
   description: string;
   storageCondition: string;
+  image: string;
   featured?: boolean;
 }
 
@@ -44,27 +45,27 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     name: 'Orthopedic',
     shortDesc: 'Targeted bone, joint, and musculoskeletal therapies supporting mobility and post-trauma recovery.',
     overview:
-      'Glint Pharmaceuticals supplies WHO-GMP certified orthopedic formulations spanning anti-inflammatory analgesics, calcium-vitamin D3 supplementation, and cartilage-protective therapies for bone and joint care.',
+      'Glint Pharmaceuticals supplies WHO-GMP certified orthopedic formulations spanning anti-inflammatory analgesics, topical pain-relief gels, and gastro-protected therapy for bone and joint care.',
     clinicalFocus: [
       'Osteoarthritis & chronic joint pain management',
-      'Bone mineralization & fracture recovery support',
       'Acute musculoskeletal inflammation & spasm relief',
+      'Topical relief for neck, back & joint discomfort',
     ],
-    formulations: ['Film-coated tablets', 'Sustained-release capsules', 'Topical analgesic gels'],
+    formulations: ['Extended-release capsules', 'Topical analgesic gels', 'Film-coated tablets'],
     partnerCoverage: 'Orthopedic specialty centers, trauma units & retail pharmacies',
   },
   {
     id: 'general-surgery',
     name: 'General Surgery',
-    shortDesc: 'Peri-operative antimicrobials, hemostatics, and post-surgical recovery formulations.',
+    shortDesc: 'Peri-operative antimicrobials, anti-edema enzymes, and post-surgical recovery formulations.',
     overview:
-      'Our General Surgery portfolio delivers hospital-ready sterile injectables, broad-spectrum prophylactic antibiotics, and post-operative pain & enzymatic anti-edema therapies with uninterrupted supply.',
+      'Our General Surgery portfolio delivers dependable broad-spectrum antibiotics and post-operative proteolytic enzyme therapies supporting surgical care and tissue recovery.',
     clinicalFocus: [
-      'Surgical site infection prophylaxis',
+      'Surgical site infection prophylaxis & treatment',
       'Post-operative pain & tissue edema resolution',
-      'Peri-operative gastro-protection & recovery',
+      'Peri-operative wound healing & recovery',
     ],
-    formulations: ['Sterile injectable vials', 'Enteric-coated tablets', 'Dispersible tablets'],
+    formulations: ['Film-coated tablets', 'Enteric-coated tablets', 'Sterile injectable vials'],
     partnerCoverage: 'Surgical wards, multi-specialty hospitals & operation theater pharmacies',
   },
   {
@@ -72,13 +73,13 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     name: 'Urology',
     shortDesc: 'Evidence-aligned therapies for urinary tract care, BPH management, and stone prevention.',
     overview:
-      'We partner with specialized manufacturers to ensure steady availability of alpha-blockers, alkalizers, and targeted urinary tract formulations trusted by urology departments.',
+      'We partner with specialized manufacturers to ensure steady availability of extended-release penem antibiotics, alpha-blockers, and targeted urinary tract formulations trusted by urology departments.',
     clinicalFocus: [
+      'Complicated & recurrent urinary tract infections',
       'Benign prostatic hyperplasia (BPH) symptom relief',
       'Renal calculi dissolution & urinary alkalinization',
-      'Complicated & recurrent urinary tract care',
     ],
-    formulations: ['Modified-release capsules', 'Oral solutions', 'Film-coated tablets'],
+    formulations: ['Extended-release tablets', 'Modified-release capsules', 'Oral solutions'],
     partnerCoverage: 'Urology clinics, tertiary care centers & specialty dispensaries',
   },
   {
@@ -98,100 +99,109 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
   {
     id: 'general-medicine',
     name: 'General Medicine',
-    shortDesc: 'Essential primary-care medicines covering fever, infection, metabolic, and daily wellness.',
+    shortDesc: 'Essential primary-care medicines covering acid-peptic care, infection, and daily wellness.',
     overview:
-      'Our General Medicine division ensures consistent regional availability of foundational therapeutics including antipyretics, gastro-protectives, multivitamins, and oral antimicrobials.',
+      'Our General Medicine division ensures consistent regional availability of foundational therapeutics including enteric-coated proton pump inhibitors, gastro-protectives, and oral antimicrobials.',
     clinicalFocus: [
-      'Acute febrile & community infection management',
       'Acid-peptic & gastrointestinal symptom control',
+      'Acute febrile & community infection management',
       'Metabolic wellness & micronutrient restoration',
     ],
-    formulations: ['Tablets & caplets', 'Oral suspensions', 'Sustained-release capsules'],
+    formulations: ['Sustained-release capsules', 'Tablets & caplets', 'Oral suspensions'],
     partnerCoverage: 'Primary care physicians, community clinics & pharmacy networks',
   },
 ];
 
 export const PRODUCTS: ProductItem[] = [
   {
-    id: 'glint-ortho-01',
-    name: 'Glintflex P',
-    genericName: 'Aceclofenac 100 mg + Paracetamol 325 mg',
-    areaId: 'orthopedic',
-    areaName: 'Orthopedic',
-    dosageForm: 'Tablets',
-    strength: '100 mg / 325 mg',
-    packSize: '10 x 10 Alu-Alu Blister',
-    description:
-      'Dual-action analgesic and anti-inflammatory tablet distributed for joint stiffness, sprains, and orthopedic recovery.',
-    storageCondition: 'Store below 25°C in a dry place, protected from moisture.',
-    featured: true,
-  },
-  {
-    id: 'glint-surg-01',
-    name: 'Glintcef S 1.5',
-    genericName: 'Ceftriaxone 1000 mg + Sulbactam 500 mg',
+    id: 'glincef-cv-500',
+    name: 'GLINCEF CV 500',
+    genericName: 'Cefuroxime Axetil & Potassium Clavulanate Tablets IP',
     areaId: 'general-surgery',
     areaName: 'General Surgery',
-    dosageForm: 'Sterile Vial',
-    strength: '1.5 g',
-    packSize: 'Single Vial + Sterile Water',
+    dosageForm: 'Tablets',
+    strength: '500 mg / 125 mg',
+    packSize: '1 x 10 Tablets',
     description:
-      'Hospital-grade beta-lactamase inhibitor combination injectable used in surgical prophylaxis and post-operative care.',
-    storageCondition: 'Store below 25°C. Reconstitute immediately prior to clinical administration.',
+      'Broad-spectrum film-coated cephalosporin and beta-lactamase inhibitor tablet indicated for respiratory, urinary, skin, and post-surgical bacterial infections.',
+    storageCondition:
+      'Store in a cool, dry & dark place below 25°C. Protect from direct sunlight & moisture.',
+    image: '/images/med-glincef-cv-500.jpg',
     featured: true,
   },
   {
-    id: 'glint-uro-01',
-    name: 'Glintflow D',
-    genericName: 'Tamsulosin 0.4 mg + Dutasteride 0.5 mg',
+    id: 'farolight-er',
+    name: 'FAROLIGHT ER',
+    genericName: 'Faropenem Sodium (ER) Tablets 300 mg',
     areaId: 'urology',
     areaName: 'Urology',
+    dosageForm: 'Tablets',
+    strength: '300 mg ER',
+    packSize: '1 x 10 Tablets',
+    description:
+      'Extended-release oral penem antimicrobial tablet offering reliable tissue penetration for urinary tract and resistant bacterial infections.',
+    storageCondition:
+      'Store in a cool & dry place below 25°C. Protect from direct light & moisture. Swallow whole; do not chew or crush.',
+    image: '/images/med-farolight-er.jpg',
+    featured: true,
+  },
+  {
+    id: 'diclolight',
+    name: 'DICLOLIGHT',
+    genericName: 'Diclofenac Diethylamine, Linseed Oil, Methyl Salicylate, Menthol & Capsaicin Gel',
+    areaId: 'orthopedic',
+    areaName: 'Orthopedic',
+    dosageForm: 'Gel / Topical',
+    strength: '30 gm',
+    packSize: '30 gm Tube',
+    description:
+      'Fast-absorbing multi-action topical analgesic gel formulated for rapid relief from neck, shoulder, lower back, sprain, and joint pain.',
+    storageCondition: 'Store in a cool, dry place below 25°C. For external use only.',
+    image: '/images/med-diclolight.jpg',
+    featured: true,
+  },
+  {
+    id: 'enzolight',
+    name: 'ENZOLIGHT',
+    genericName: 'Trypsin-Chymotrypsin Tablets',
+    areaId: 'general-surgery',
+    areaName: 'General Surgery',
+    dosageForm: 'Tablets',
+    strength: 'Oral Proteolytic Enzyme',
+    packSize: '10 x 10 Tablets',
+    description:
+      'Proteolytic enzyme tablet supporting faster resolution of post-surgical edema, inflammation, and soft-tissue trauma recovery.',
+    storageCondition:
+      'Store below 25°C in a cool, dry place protected from light and moisture.',
+    image: '/images/med-enzolight.jpg',
+  },
+  {
+    id: 'racelight',
+    name: 'RACELIGHT',
+    genericName: 'Aceclofenac (ER) & Rabeprazole Sodium (EC) Capsules',
+    areaId: 'orthopedic',
+    areaName: 'Orthopedic',
     dosageForm: 'Capsules',
-    strength: '0.4 mg / 0.5 mg',
-    packSize: '10 x 10 Alu-Alu Blister',
+    strength: 'ER / EC Combination',
+    packSize: '10 x 10 Capsules',
     description:
-      'Combined modified-release urological capsule supporting urinary flow improvement and prostate volume management.',
-    storageCondition: 'Store below 25°C away from direct sunlight.',
-    featured: true,
+      'Once-daily extended-release anti-inflammatory analgesic paired with enteric-coated rabeprazole for sustained musculoskeletal relief with gastro-protection.',
+    storageCondition: 'Store below 25°C in a dry place, protected from moisture.',
+    image: '/images/med-racelight.jpg',
   },
   {
-    id: 'glint-ortho-02',
-    name: 'Glintcal D3 Max',
-    genericName: 'Calcium Citrate Malate 1000 mg + Vitamin D3 1000 IU',
-    areaId: 'orthopedic',
-    areaName: 'Orthopedic',
-    dosageForm: 'Tablets',
-    strength: '1000 mg / 1000 IU',
-    packSize: '10 x 15 Strip Pack',
+    id: 'esolight-d-40',
+    name: 'ESOLIGHT D 40',
+    genericName: 'Enteric Coated Esomeprazole And Domperidone SR Capsules',
+    areaId: 'general-medicine',
+    areaName: 'General Medicine',
+    dosageForm: 'Capsules',
+    strength: '40 mg SR',
+    packSize: '10 x 10 Capsules',
     description:
-      'High-bioavailability bone mineralization tablet supporting fracture healing and musculoskeletal strength.',
-    storageCondition: 'Store in a cool, dry place below 25°C.',
-  },
-  {
-    id: 'glint-surg-02',
-    name: 'Glintzyme Forte',
-    genericName: 'Trypsin 48 mg + Bromelain 90 mg + Rutoside 100 mg',
-    areaId: 'general-surgery',
-    areaName: 'General Surgery',
-    dosageForm: 'Tablets',
-    strength: '48 / 90 / 100 mg',
-    packSize: '10 x 10 Enteric Blister',
-    description:
-      'Enteric-coated proteolytic enzyme combination formulated to support post-surgical edema reduction and wound healing.',
-    storageCondition: 'Store below 25°C in moisture-resistant blister packaging.',
-  },
-  {
-    id: 'glint-uro-02',
-    name: 'Glintalk Citrate',
-    genericName: 'Potassium Magnesium Citrate 978 mg / 5 mL',
-    areaId: 'urology',
-    areaName: 'Urology',
-    dosageForm: 'Oral Suspension',
-    strength: '978 mg / 5 mL',
-    packSize: '200 mL Amber Bottle',
-    description:
-      'Balanced urinary alkalizer solution supporting renal stone prophylaxis and urinary tract comfort.',
-    storageCondition: 'Store in a cool place below 25°C; keep tightly capped.',
+      'Sustained-release acid-suppressing proton pump inhibitor combined with prokinetic support for effective GERD, acidity, and dyspepsia management.',
+    storageCondition: 'Store below 25°C in a cool, dry place away from direct sunlight.',
+    image: '/images/med-esolight-d40.jpg',
   },
   {
     id: 'glint-neph-01',
@@ -205,6 +215,7 @@ export const PRODUCTS: ProductItem[] = [
     description:
       'Renal nutritional therapy tablet manufactured under strict WHO-GMP protocols for chronic kidney care support.',
     storageCondition: 'Store below 25°C, protect from light and humidity.',
+    image: '/images/product-box.jpg',
   },
   {
     id: 'glint-neph-02',
@@ -218,32 +229,7 @@ export const PRODUCTS: ProductItem[] = [
     description:
       'Calcium-free phosphate binder tablet distributed with full batch traceability for dialysis and CKD programs.',
     storageCondition: 'Store below 25°C in original moisture-barrier packaging.',
-  },
-  {
-    id: 'glint-gm-01',
-    name: 'Glintpraz DSR',
-    genericName: 'Pantoprazole 40 mg + Domperidone 30 mg SR',
-    areaId: 'general-medicine',
-    areaName: 'General Medicine',
-    dosageForm: 'Capsules',
-    strength: '40 mg / 30 mg',
-    packSize: '10 x 10 Alu-Alu Blister',
-    description:
-      'Sustained-release gastro-protective capsule combining reliable acid suppression with prokinetic relief for daily care.',
-    storageCondition: 'Store below 25°C away from direct sunlight.',
-  },
-  {
-    id: 'glint-gm-02',
-    name: 'Glintclav 625',
-    genericName: 'Amoxicillin 500 mg + Clavulanate 125 mg',
-    areaId: 'general-medicine',
-    areaName: 'General Medicine',
-    dosageForm: 'Tablets',
-    strength: '625 mg',
-    packSize: '10 x 6 Alu-Alu Strip',
-    description:
-      'Broad-spectrum primary-care oral antimicrobial packed in triple-laminated moisture-resistant aluminum foil.',
-    storageCondition: 'Store below 25°C in a dry environment.',
+    image: '/images/product-box.jpg',
   },
 ];
 

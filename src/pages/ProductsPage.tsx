@@ -10,7 +10,7 @@ import {
   type TherapeuticAreaId,
 } from '../data/pharmaData';
 
-const DOSAGE_FORMS = ['All', 'Tablets', 'Capsules', 'Oral Suspension', 'Sterile Vial'] as const;
+const DOSAGE_FORMS = ['All', 'Tablets', 'Capsules', 'Gel / Topical'] as const;
 
 export const ProductsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -170,11 +170,11 @@ export const ProductsPage: React.FC = () => {
             {filteredProducts.map((product, idx) => (
               <Reveal key={product.id} delay={(idx % 4) * 70}>
                 <div className="glass-surface h-full group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                  <div className="bg-white h-44 sm:h-auto sm:aspect-[4/3] relative overflow-hidden border-b border-[#EDF2EA]">
+                  <div className="bg-white h-48 sm:h-auto sm:aspect-[4/3] relative overflow-hidden border-b border-[#EDF2EA] flex items-center justify-center p-2">
                     <img
-                      src="/images/product-box.jpg"
+                      src={product.image}
                       alt={`${product.name} packaging`}
-                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     />
                     <span className="glass-pill absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A]">
                       {product.areaName}
@@ -229,11 +229,11 @@ export const ProductsPage: React.FC = () => {
             className="animate-modal-sheet w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white/95 backdrop-blur-xl backdrop-saturate-150 border border-[#DCE6D8] shadow-[0_24px_60px_-15px_rgba(14,58,35,0.22),inset_0_1px_0_rgba(255,255,255,1)] overflow-hidden max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-white h-44 sm:h-52 relative overflow-hidden border-b border-[#E5ECE2]">
+            <div className="bg-white h-56 sm:h-64 relative overflow-hidden border-b border-[#E5ECE2] flex items-center justify-center p-3">
               <img
-                src="/images/product-box.jpg"
+                src={activeProduct.image}
                 alt={`${activeProduct.name} packaging`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
               <button
                 type="button"

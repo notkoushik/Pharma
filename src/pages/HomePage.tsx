@@ -427,11 +427,11 @@ export const HomePage: React.FC = () => {
                   to={`/products?highlight=${product.id}`}
                   className="glass-surface group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.99] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-row sm:flex-col items-center sm:items-stretch h-full"
                 >
-                  <div className="bg-white w-28 h-24 sm:w-full sm:h-auto sm:aspect-[4/3] overflow-hidden relative shrink-0 border-r sm:border-r-0 sm:border-b border-[#EDF2EA]">
+                  <div className="bg-white w-28 h-24 sm:w-full sm:h-auto sm:aspect-[4/3] overflow-hidden relative shrink-0 border-r sm:border-r-0 sm:border-b border-[#EDF2EA] flex items-center justify-center p-1.5 sm:p-2">
                     <img
-                      src="/images/product-box.jpg"
+                      src={product.image}
                       alt={`${product.name} pharmaceutical packaging`}
-                      className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
                     <span className="glass-pill hidden sm:inline-block absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#4E7D2A]">
                       {product.areaName}
