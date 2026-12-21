@@ -55,7 +55,7 @@ const SHOWCASE_SLIDES = [
   },
 ];
 
-const SLIDE_INTERVAL_MS = 4600;
+const SLIDE_INTERVAL_MS = 3000;
 
 export const AboutPage: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);

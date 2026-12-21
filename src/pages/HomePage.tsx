@@ -1,10 +1,80 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardCheck,
+  ShieldCheck,
+  Stethoscope,
+  ThermometerSnowflake,
+} from 'lucide-react';
 import { PRODUCTS, THERAPEUTIC_AREAS } from '../data/pharmaData';
 import { TherapeuticAreaIcon } from '../components/Icons';
 import { HeroIntro, getHasPlayedHeroIntro } from '../components/HeroIntro';
 import { Reveal } from '../components/Reveal';
+
+const HOME_SHOWCASE_SLIDES = [
+  {
+    src: '/images/hq-building.jpg',
+    alt: 'Glint Pharmaceuticals corporate headquarters with GP emblem on glass facade',
+    eyebrow: 'Corporate Headquarters',
+    title: 'Glint Pharmaceuticals, Hyderabad',
+  },
+  {
+    src: '/images/about-pharma-lab.jpg',
+    alt: 'Pharmaceutical scientists examining sterile flasks in a modern laboratory',
+    eyebrow: 'Quality Assurance',
+    title: 'WHO-GMP Verified Formulations',
+  },
+  {
+    src: '/images/about-coldchain-hub.jpg',
+    alt: 'GDP-compliant pharmaceutical cold-chain distribution warehouse',
+    eyebrow: 'Distribution Network',
+    title: 'Temperature-Controlled Logistics',
+  },
+  {
+    src: '/images/about-quality-capsules.jpg',
+    alt: 'Green and white pharmaceutical capsules alongside sterile glass vials',
+    eyebrow: 'Therapeutic Portfolio',
+    title: 'Precision Across Five Divisions',
+  },
+  {
+    src: '/images/about-medical-team.jpg',
+    alt: 'Doctors and clinical pharmacists consulting in a sunlit hospital corridor',
+    eyebrow: 'Medical Collaboration',
+    title: 'Trusted by Healthcare Professionals',
+  },
+];
+
+const PHARMA_STANDARDS = [
+  {
+    title: 'WHO-GMP Sourcing',
+    description:
+      'Every formulation is sourced exclusively from certified, audited manufacturing partners adhering to strict quality protocols.',
+    Icon: ShieldCheck,
+  },
+  {
+    title: 'GDP Cold-Chain Handling',
+    description:
+      'Temperature-monitored storage and transit aligned with Good Distribution Practices to preserve product potency.',
+    Icon: ThermometerSnowflake,
+  },
+  {
+    title: 'Batch Traceability & CoA',
+    description:
+      'Full batch-level documentation, expiry controls, and Certificate of Analysis verification supporting hospital compliance.',
+    Icon: ClipboardCheck,
+  },
+  {
+    title: 'Specialist Medical Focus',
+    description:
+      'Dedicated scientific engagement across Orthopedic, General Surgery, Urology, Nephrology, and General Medicine.',
+    Icon: Stethoscope,
+  },
+];
+
+const HOME_SLIDE_INTERVAL_MS = 3000;
 
 const CAPABILITIES = [
   {
@@ -26,11 +96,31 @@ const CAPABILITIES = [
 
 export const HomePage: React.FC = () => {
   const [heroReady, setHeroReady] = useState(() => getHasPlayedHeroIntro());
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 3);
 
   const handleIntroComplete = useCallback(() => {
     setHeroReady(true);
   }, []);
+
+  const nextSlide = useCallback(() => {
+    setActiveSlide((prev) => (prev + 1) % HOME_SHOWCASE_SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setActiveSlide(
+      (prev) => (prev - 1 + HOME_SHOWCASE_SLIDES.length) % HOME_SHOWCASE_SLIDES.length
+    );
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(nextSlide, HOME_SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, nextSlide]);
+
+  const currentSlide = HOME_SHOWCASE_SLIDES[activeSlide];
 
   const heroMotion = `transition-all duration-750 ease-[cubic-bezier(0.16,1,0.3,1)] ${
     heroReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
@@ -208,16 +298,106 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Who We Are Split Section */}
+      {/* Who We Are Split Section with Rotating Pharma Showcase */}
       <section className="w-full overflow-hidden px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center">
           <Reveal variant="scale" className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#E5ECE2] bg-white shadow-xs group">
-              <img
-                src="/images/hq-building.jpg"
-                alt="Glint Pharmaceuticals modern glass corporate headquarters"
-                className="w-full h-[210px] sm:h-[320px] lg:h-[350px] object-cover transition-transform duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+            <div
+              className="relative h-[230px] sm:h-[330px] lg:h-[370px] overflow-hidden rounded-2xl border border-[#E5ECE2] bg-white shadow-xs group"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Glint Pharmaceuticals rotating facility and medical showcase"
+            >
+              {HOME_SHOWCASE_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <div
+                    key={slide.src}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'opacity-100 translate-x-0 z-10'
+                        : 'opacity-0 translate-x-4 pointer-events-none z-0'
+                    }`}
+                  >
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className={`w-full h-full object-cover ${
+                        isActive ? 'animate-ken-burns' : ''
+                      }`}
+                    />
+                  </div>
+                );
+              })}
+
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0E3A23]/45 via-[#0E3A23]/10 to-transparent z-20"
+                aria-hidden="true"
               />
+
+              <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 z-30 flex items-end justify-between gap-3">
+                <div
+                  key={currentSlide.src}
+                  className="glass-pill animate-fade-up rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 max-w-[78%]"
+                >
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#4E7D2A]">
+                    {currentSlide.eyebrow}
+                  </p>
+                  <p className="text-[12.5px] sm:text-[13.5px] font-semibold text-[#0E3A23] leading-snug">
+                    {currentSlide.title}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous image"
+                    className="glass-pill w-8 h-8 rounded-full inline-flex items-center justify-center text-[#0E3A23] hover:bg-white active:scale-95 transition-all"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next image"
+                    className="glass-pill w-8 h-8 rounded-full inline-flex items-center justify-center text-[#0E3A23] hover:bg-white active:scale-95 transition-all"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/30 z-30"
+                aria-hidden="true"
+              >
+                {!isPaused && (
+                  <div
+                    key={activeSlide}
+                    className="animate-slide-progress h-full w-full bg-[#749E3E]"
+                  />
+                )}
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-center gap-2">
+              {HOME_SHOWCASE_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`View image ${idx + 1}: ${slide.title}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    idx === activeSlide
+                      ? 'w-6 bg-[#0E3A23]'
+                      : 'w-2 bg-[#C8D9C0] hover:bg-[#749E3E]'
+                  }`}
+                />
+              ))}
             </div>
           </Reveal>
 
@@ -344,52 +524,84 @@ export const HomePage: React.FC = () => {
         </Reveal>
       </section>
 
-      {/* Therapeutic Areas Strip */}
+      {/* Therapeutic Divisions Cards */}
       <section className="w-full bg-white border-y border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-            <Reveal className="lg:col-span-3">
-              <h2 className="text-[24px] sm:text-[28px] font-bold text-[#0E3A23] leading-tight tracking-tight">
-                Therapeutic <span className="sm:hidden">Areas</span>
-                <span className="hidden sm:inline">
-                  <br />
-                  Areas
-                </span>
-              </h2>
-              <div className="mt-2.5 sm:mt-3 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
-              <p className="mt-2.5 sm:mt-3 text-[13.5px] text-[#5A6B60]">
-                Our core clinical specialties for comprehensive patient care.
+          <Reveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <p className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#4E7D2A] mb-1.5">
+                Core Specialties
               </p>
-            </Reveal>
-
-            <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-0 sm:divide-x sm:divide-[#E5ECE2] sm:rounded-2xl sm:border sm:border-[#E5ECE2] sm:bg-white overflow-hidden">
-              {THERAPEUTIC_AREAS.map((area, index) => {
-                const isLastOddMobile = index === THERAPEUTIC_AREAS.length - 1;
-                return (
-                  <Reveal
-                    key={area.id}
-                    delay={index * 80}
-                    className={
-                      isLastOddMobile ? 'col-span-2 sm:col-span-1' : ''
-                    }
-                  >
-                    <Link
-                      to={`/therapeutic-areas?area=${area.id}`}
-                      className={`group h-full flex items-center sm:flex-col sm:justify-center sm:text-center gap-3 sm:gap-0 px-3.5 py-4 sm:px-4 sm:py-7 rounded-xl sm:rounded-none border border-[#E5ECE2] sm:border-0 bg-white hover:bg-[#EAF3E4]/45 active:bg-[#EAF3E4] transition-all duration-300 ${
-                        isLastOddMobile ? 'justify-center' : ''
-                      }`}
-                    >
-                      <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-xl bg-white border border-[#E2EAE0] text-[#4E7D2A] flex items-center justify-center shrink-0 group-hover:bg-[#0E3A23] group-hover:text-white group-hover:border-[#0E3A23] group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-sm transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xs">
-                        <TherapeuticAreaIcon id={area.id} className="w-6 h-6 sm:w-7 sm:h-7" />
-                      </div>
-                      <span className="sm:mt-3.5 text-[13.5px] sm:text-[14px] font-semibold text-[#0E3A23] leading-snug group-hover:text-[#4E7D2A] transition-colors">
-                        {area.name}
-                      </span>
-                    </Link>
-                  </Reveal>
-                );
-              })}
+              <h2 className="text-[24px] sm:text-[32px] font-bold text-[#0E3A23] leading-tight tracking-tight">
+                Therapeutic Divisions
+              </h2>
+              <div className="mt-2.5 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
             </div>
+            <p className="text-[13.5px] sm:text-[14.5px] text-[#5A6B60] max-w-md">
+              Specialized pharmaceutical marketing and dependable supply across five focused
+              healthcare divisions.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+            {THERAPEUTIC_AREAS.map((area, index) => (
+              <Reveal key={area.id} delay={index * 70}>
+                <div className="glass-surface group h-full rounded-2xl p-4 sm:p-5 flex flex-col justify-between hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-350">
+                  <div>
+                    {/* Clean division visual slot — ready for real downloaded photos */}
+                    <div className="w-full aspect-[16/10] rounded-xl bg-white border border-[#E5ECE2] flex items-center justify-center text-[#4E7D2A] group-hover:bg-[#0E3A23] group-hover:text-white group-hover:border-[#0E3A23] transition-all duration-350">
+                      <TherapeuticAreaIcon id={area.id} className="w-11 h-11" />
+                    </div>
+
+                    <h3 className="mt-4 text-[14.5px] font-bold uppercase tracking-[0.06em] text-[#0E3A23] text-center">
+                      {area.name}
+                    </h3>
+                    <p className="mt-2 text-[13px] text-[#4A5D52] leading-relaxed text-center">
+                      {area.shortDesc}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={`/therapeutic-areas?area=${area.id}`}
+                    className="btn-sheen mt-5 w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0E3A23] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#4E7D2A] active:scale-[0.98] transition-all"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quality & Pharma Standards Band */}
+      <section className="w-full bg-white border-b border-[#E5ECE2]">
+        <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
+          <Reveal className="mb-8 sm:mb-10 max-w-2xl">
+            <p className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#4E7D2A] mb-1.5">
+              Pharma Standards &amp; Compliance
+            </p>
+            <h2 className="text-[24px] sm:text-[32px] font-bold text-[#0E3A23] leading-tight tracking-tight">
+              Quality &amp; Distribution Excellence
+            </h2>
+            <div className="mt-2.5 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {PHARMA_STANDARDS.map(({ title, description, Icon }, idx) => (
+              <Reveal key={title} delay={idx * 80}>
+                <div className="glass-surface h-full rounded-2xl p-5 sm:p-6 hover:border-[#4E7D2A]/45 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center">
+                    <Icon className="w-5 h-5" strokeWidth={1.8} />
+                  </div>
+                  <h3 className="mt-4 text-[16px] font-bold text-[#0E3A23]">{title}</h3>
+                  <p className="mt-2 text-[13.5px] text-[#4A5D52] leading-relaxed">
+                    {description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

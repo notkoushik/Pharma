@@ -258,12 +258,12 @@
 }
 
 .animate-ken-burns {
-  animation: kenBurnsSlow 5.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kenBurnsSlow 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-slide-progress {
   transform-origin: left center;
-  animation: slideProgress 4.6s linear forwards;
+  animation: slideProgress 3s linear forwards;
 }
 
 /* Refined high-craft frosted glass finishes on pure white */
