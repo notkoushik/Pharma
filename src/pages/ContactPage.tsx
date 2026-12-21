@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { WhatsAppIcon, getWhatsAppUrl } from '../components/WhatsAppButton';
 import { THERAPEUTIC_AREAS } from '../data/pharmaData';
 
 interface FormState {
@@ -315,6 +316,18 @@ export const ContactPage: React.FC = () => {
                       Monday &ndash; Saturday, 9:00 AM &ndash; 6:30 PM IST
                     </p>
                   </div>
+                </div>
+
+                <div className="pt-3 border-t border-white/15">
+                  <a
+                    href={getWhatsAppUrl('Hello Glint Pharmaceuticals, I would like to connect regarding your products and distribution.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#1EBE5D] transition-colors"
+                  >
+                    <WhatsAppIcon className="w-5 h-5" />
+                    <span>Chat on WhatsApp (8688353005)</span>
+                  </a>
                 </div>
               </div>
             </div>

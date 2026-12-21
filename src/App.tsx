@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { TherapeuticAreasPage } from './pages/TherapeuticAreasPage';
 import { ProductsPage } from './pages/ProductsPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ContactPage } from './pages/ContactPage';
 
 export const App: React.FC = () => {
@@ -40,6 +41,14 @@ export const App: React.FC = () => {
           element={
             <Layout>
               <ProductsPage />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/:id"
+          element={
+            <Layout>
+              <ProductDetailPage />
             </Layout>
           }
         />

@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     watch: {
-      ignored: ['**/*.pdf'],
+      ignored: ['**/*.pdf', '**/public/thrupatic/**', '**/public/Medications/**'],
     },
   },
 });

@@ -1,38 +1,25 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Reveal } from '../components/Reveal';
 import {
   PRODUCTS,
   THERAPEUTIC_AREAS,
-  type ProductItem,
   type TherapeuticAreaId,
 } from '../data/pharmaData';
 
 const DOSAGE_FORMS = ['All', 'Tablets', 'Capsules', 'Gel / Topical'] as const;
 
 export const ProductsPage: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const initialArea = (searchParams.get('area') as TherapeuticAreaId | 'all') || 'all';
-  const highlightId = searchParams.get('highlight');
 
   const [selectedArea, setSelectedArea] = useState<string>(
     THERAPEUTIC_AREAS.some((a) => a.id === initialArea) ? initialArea : 'all'
   );
   const [selectedForm, setSelectedForm] = useState<string>('All');
   const [query, setQuery] = useState<string>('');
-  const [activeProduct, setActiveProduct] = useState<ProductItem | null>(() => {
-    if (!highlightId) return null;
-    return PRODUCTS.find((p) => p.id === highlightId) ?? null;
-  });
-
-  useEffect(() => {
-    if (highlightId) {
-      const found = PRODUCTS.find((p) => p.id === highlightId);
-      if (found) setActiveProduct(found);
-    }
-  }, [highlightId]);
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((p) => {
@@ -47,15 +34,6 @@ export const ProductsPage: React.FC = () => {
       return matchesArea && matchesForm && matchesQuery;
     });
   }, [selectedArea, selectedForm, query]);
-
-  const closeModal = () => {
-    setActiveProduct(null);
-    if (searchParams.get('highlight')) {
-      const next = new URLSearchParams(searchParams);
-      next.delete('highlight');
-      setSearchParams(next);
-    }
-  };
 
   return (
     <div className="w-full">
@@ -169,7 +147,10 @@ export const ProductsPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             {filteredProducts.map((product, idx) => (
               <Reveal key={product.id} delay={(idx % 4) * 70}>
-                <div className="glass-surface h-full group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <Link
+                  to={`/products/${product.id}`}
+                  className="glass-surface h-full group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                >
                   <div className="bg-white h-48 sm:h-auto sm:aspect-[4/3] relative overflow-hidden border-b border-[#EDF2EA] flex items-center justify-center p-2">
                     <img
                       src={product.image}
@@ -186,114 +167,31 @@ export const ProductsPage: React.FC = () => {
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h2 className="text-[17px] sm:text-[17.5px] font-bold text-[#0E3A23]">
+                      <h2 className="text-[17px] sm:text-[17.5px] font-bold text-[#0E3A23] group-hover:text-[#4E7D2A] transition-colors">
                         {product.name}
                       </h2>
                       <p className="mt-1 text-[13px] font-medium text-[#4E7D2A]">
                         {product.genericName}
                       </p>
-                      <p className="mt-2 text-[13.5px] text-[#4A5D52] leading-relaxed">
+                      <p className="mt-2 text-[13.5px] text-[#4A5D52] leading-relaxed line-clamp-3">
                         {product.description}
                       </p>
                     </div>
 
                     <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#EDF2EA] flex items-center justify-between gap-3">
                       <span className="text-[12px] text-[#5A6B60]">Pack: {product.packSize}</span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveProduct(product)}
-                        className="group/btn inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0E3A23] hover:text-[#4E7D2A] transition-colors py-1"
-                      >
+                      <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0E3A23] group-hover:text-[#4E7D2A] transition-colors py-1">
                         <span>View Details</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-                      </button>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                      </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>
         )}
       </section>
-
-      {/* Product Specification Modal (Bottom sheet on mobile, centered dialog on sm+) */}
-      {activeProduct && (
-        <div
-          className="animate-modal-backdrop fixed inset-0 z-50 bg-[#0E3A23]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="product-modal-title"
-          onClick={closeModal}
-        >
-          <div
-            className="animate-modal-sheet w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white/95 backdrop-blur-xl backdrop-saturate-150 border border-[#DCE6D8] shadow-[0_24px_60px_-15px_rgba(14,58,35,0.22),inset_0_1px_0_rgba(255,255,255,1)] overflow-hidden max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-white h-56 sm:h-64 relative overflow-hidden border-b border-[#E5ECE2] flex items-center justify-center p-3">
-              <img
-                src={activeProduct.image}
-                alt={`${activeProduct.name} packaging`}
-                className="w-full h-full object-contain"
-              />
-              <button
-                type="button"
-                onClick={closeModal}
-                aria-label="Close product specification"
-                className="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-white text-[#0E3A23] border border-[#E5ECE2] inline-flex items-center justify-center hover:bg-[#EAF3E4]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <span className="absolute bottom-3.5 left-4 rounded-full bg-[#0E3A23] px-3 py-1 text-[11.5px] font-semibold text-white">
-                {activeProduct.areaName} &middot; {activeProduct.dosageForm}
-              </span>
-            </div>
-
-            <div className="p-5 sm:p-7">
-              <h2 id="product-modal-title" className="text-[22px] sm:text-[24px] font-bold text-[#0E3A23]">
-                {activeProduct.name}
-              </h2>
-              <p className="mt-1 text-[14px] sm:text-[14.5px] font-semibold text-[#4E7D2A]">
-                {activeProduct.genericName}
-              </p>
-              <p className="mt-3 text-[14px] sm:text-[14.5px] text-[#4A5D52] leading-relaxed">
-                {activeProduct.description}
-              </p>
-
-              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-white border border-[#E5ECE2] p-4 text-[13px]">
-                <div>
-                  <dt className="text-[#5A6B60] font-medium">Strength</dt>
-                  <dd className="text-[#0E3A23] font-semibold mt-0.5">{activeProduct.strength}</dd>
-                </div>
-                <div>
-                  <dt className="text-[#5A6B60] font-medium">Pack Presentation</dt>
-                  <dd className="text-[#0E3A23] font-semibold mt-0.5">{activeProduct.packSize}</dd>
-                </div>
-                <div className="sm:col-span-2 pt-2 border-t border-[#E5ECE2]">
-                  <dt className="text-[#5A6B60] font-medium">Storage &amp; Handling</dt>
-                  <dd className="text-[#0E3A23] mt-0.5">{activeProduct.storageCondition}</dd>
-                </div>
-              </dl>
-
-              <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  className="w-full sm:w-auto min-h-[44px] rounded-full border border-[#DCE6D8] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#3D5245] hover:bg-[#F7FAF5]"
-                >
-                  Close
-                </button>
-                <Link
-                  to={`/contact?product=${encodeURIComponent(activeProduct.name)}`}
-                  className="btn-sheen group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#144D2F]"
-                >
-                  <span>Request Trade Inquiry</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

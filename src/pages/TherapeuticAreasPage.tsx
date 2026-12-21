@@ -98,9 +98,17 @@ export const TherapeuticAreasPage: React.FC = () => {
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
             <div className="lg:col-span-7">
+              <div className="overflow-hidden rounded-2xl border border-[#E5ECE2] bg-white mb-6">
+                <img
+                  src={activeArea.image}
+                  alt={`${activeArea.name} clinical specialty`}
+                  className="w-full h-[200px] sm:h-[260px] object-cover"
+                />
+              </div>
+
               <div className="inline-flex items-center gap-2 rounded-full bg-[#EAF3E4] px-3.5 py-1 text-[12px] font-semibold text-[#0E3A23]">
                 <TherapeuticAreaIcon id={activeArea.id} className="w-4 h-4 text-[#4E7D2A]" />
-                <span>{activeArea.name} Portfolio</span>
+                <span>{activeArea.name} Division</span>
               </div>
 
               <h3 className="mt-3.5 sm:mt-4 text-[24px] sm:text-[32px] font-bold text-[#0E3A23] tracking-tight">
@@ -109,6 +117,23 @@ export const TherapeuticAreasPage: React.FC = () => {
               <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[15.5px] text-[#4A5D52] leading-relaxed">
                 {activeArea.overview}
               </p>
+
+              {/* Common Conditions Addressed */}
+              <div className="mt-5">
+                <h4 className="text-[12px] font-bold uppercase tracking-wider text-[#4E7D2A] mb-2.5">
+                  Conditions Addressed
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {activeArea.conditions.map((cond) => (
+                    <span
+                      key={cond}
+                      className="rounded-full bg-white border border-[#DCE6D8] px-3 py-1 text-[12.5px] font-medium text-[#0E3A23]"
+                    >
+                      {cond}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
               <div className="mt-6 sm:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                 <div>
@@ -173,7 +198,7 @@ export const TherapeuticAreasPage: React.FC = () => {
                 {areaProducts.map((product, idx) => (
                   <Link
                     key={product.id}
-                    to={`/products?highlight=${product.id}`}
+                    to={`/products/${product.id}`}
                     style={{ animationDelay: `${idx * 80}ms` }}
                     className="animate-fade-up flex items-center gap-3.5 rounded-xl bg-white border border-[#E5ECE2] p-3 sm:p-3.5 hover:border-[#4E7D2A]/50 hover:-translate-y-0.5 hover:shadow-sm transition-all"
                   >

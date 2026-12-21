@@ -10,7 +10,6 @@ import {
   ThermometerSnowflake,
 } from 'lucide-react';
 import { PRODUCTS, THERAPEUTIC_AREAS } from '../data/pharmaData';
-import { TherapeuticAreaIcon } from '../components/Icons';
 import { HeroIntro, getHasPlayedHeroIntro } from '../components/HeroIntro';
 import { Reveal } from '../components/Reveal';
 
@@ -548,9 +547,13 @@ export const HomePage: React.FC = () => {
               <Reveal key={area.id} delay={index * 70}>
                 <div className="glass-surface group h-full rounded-2xl p-4 sm:p-5 flex flex-col justify-between hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-350">
                   <div>
-                    {/* Clean division visual slot — ready for real downloaded photos */}
-                    <div className="w-full aspect-[16/10] rounded-xl bg-white border border-[#E5ECE2] flex items-center justify-center text-[#4E7D2A] group-hover:bg-[#0E3A23] group-hover:text-white group-hover:border-[#0E3A23] transition-all duration-350">
-                      <TherapeuticAreaIcon id={area.id} className="w-11 h-11" />
+                    {/* Real division photograph */}
+                    <div className="w-full aspect-[16/10] rounded-xl bg-white border border-[#E5ECE2] overflow-hidden">
+                      <img
+                        src={area.image}
+                        alt={`${area.name} therapeutic division`}
+                        className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      />
                     </div>
 
                     <h3 className="mt-4 text-[14.5px] font-bold uppercase tracking-[0.06em] text-[#0E3A23] text-center">
@@ -636,7 +639,7 @@ export const HomePage: React.FC = () => {
             {featuredProducts.map((product, idx) => (
               <Reveal key={product.id} delay={idx * 100}>
                 <Link
-                  to={`/products?highlight=${product.id}`}
+                  to={`/products/${product.id}`}
                   className="glass-surface group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.99] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-row sm:flex-col items-center sm:items-stretch h-full"
                 >
                   <div className="bg-white w-28 h-24 sm:w-full sm:h-auto sm:aspect-[4/3] overflow-hidden relative shrink-0 border-r sm:border-r-0 sm:border-b border-[#EDF2EA] flex items-center justify-center p-1.5 sm:p-2">
