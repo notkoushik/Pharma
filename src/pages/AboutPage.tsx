@@ -8,7 +8,7 @@ const PILLARS = [
   {
     title: 'Our Vision',
     description:
-      'To drive sustainable long-term growth and brand leadership across the Pharmaceutical Industry through unwavering trust, uncompromising Quality, and a lasting commitment to HealthCare.',
+      'To drive long-term growth and brand leadership across the Pharmaceutical Industry through trust, Quality, and a strong commitment to HealthCare.',
     Icon: Target,
   },
   {
