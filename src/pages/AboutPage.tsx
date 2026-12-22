@@ -12,7 +12,8 @@ const PILLARS = [
   },
   {
     title: 'Our Mission',
-    description: 'To make Quality Pharmaceutical Products readily available through ethical Pharmaceutical Marketing.',
+    description:
+      "To deliver high-Quality, safe, effective, and affordable Pharmaceutical products that improve people's lives. We are committed to ethical Marketing practices, continuous innovation, and strong customer satisfaction.",
     Icon: Flag,
   },
   {
