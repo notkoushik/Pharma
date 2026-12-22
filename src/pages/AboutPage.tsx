@@ -7,7 +7,8 @@ import { JOURNEY_MILESTONES } from '../data/pharmaData';
 const PILLARS = [
   {
     title: 'Our Vision',
-    description: 'To be a trusted partner in advancing accessible HealthCare across the Industry.',
+    description:
+      'To drive sustainable long-term growth and brand leadership across the Pharmaceutical Industry through unwavering trust, uncompromising Quality, and a lasting commitment to HealthCare.',
     Icon: Target,
   },
   {
