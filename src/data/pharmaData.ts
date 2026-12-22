@@ -52,11 +52,11 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-orthopedic.jpg',
     shortDesc: 'Bone, joint, and musculoskeletal therapies supporting mobility and pain-free recovery.',
     overview:
-      'Musculoskeletal conditions and chronic joint pain affect patients across every age group. Glint Pharmaceuticals markets quality-assured orthopedic formulations spanning anti-inflammatory analgesics with gastro-protection, enzyme therapy, topical gels, and targeted antimicrobial support.',
+      'Musculoskeletal conditions and chronic joint pain affect patients across every age group. Glint Pharmaceuticals markets Quality-Assured Orthopedic formulations spanning anti-inflammatory analgesics with Proton Pump Inhibitors, Proteolytic Enzyme Therapy, topical gels, and targeted antimicrobial support.',
     clinicalFocus: [
       'Osteoarthritis & rheumatoid joint pain management',
       'Acute musculoskeletal inflammation, sprains & back pain',
-      'Gastro-protected long-term analgesic adherence',
+      'Proton Pump Inhibitor (PPI) co-therapy for long-term analgesic adherence',
     ],
     conditions: ['Osteoarthritis', 'Low Back Pain', 'Cervical Spondylosis', 'Sports Sprains', 'Joint Stiffness'],
     formulations: ['Extended-release capsules', 'Topical analgesic gels', 'Film-coated & enteric tablets'],
@@ -66,13 +66,13 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     id: 'general-surgery',
     name: 'General Surgery',
     image: '/images/division-general-surgery.jpg',
-    shortDesc: 'Peri-operative antimicrobials, anti-edema enzymes, and post-surgical recovery therapies.',
+    shortDesc: 'Peri-operative antimicrobials, Proteolytic Enzyme Therapy, and post-surgical recovery care.',
     overview:
-      'Surgical outcomes depend on dependable infection control and rapid tissue recovery. Our General Surgery portfolio supports hospitals and surgical specialists with broad-spectrum antimicrobials, oral proteolytic enzyme therapy, and gastro-protective care.',
+      'Surgical outcomes depend on dependable infection control and rapid tissue recovery. Our General Surgery portfolio supports hospitals and surgical specialists with broad-spectrum antimicrobials, oral Proteolytic Enzyme Therapy, and Proton Pump Inhibitors.',
     clinicalFocus: [
       'Surgical site infection prophylaxis & acute bacterial therapy',
       'Post-operative edema, swelling & inflammation resolution',
-      'Peri-operative gastro-protection & patient comfort',
+      'Peri-operative Proton Pump Inhibitor (PPI) support & patient comfort',
     ],
     conditions: ['Post-Op Infections', 'Surgical Edema', 'Skin & Soft Tissue Infections', 'Traumatic Swelling'],
     formulations: ['Extended-release tablets', 'Film-coated & enteric tablets', 'Sustained-release capsules'],
@@ -84,11 +84,11 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-urology.jpg',
     shortDesc: 'Targeted extended-release antimicrobials and urinary tract care formulations.',
     overview:
-      'Urinary tract infections and lower urinary tract conditions demand high tissue-penetrating, evidence-backed formulations. Glint Pharmaceuticals provides focused access to extended-release oral penem therapy, cephalosporin combinations, anti-edema enzymes, and gastro-protection.',
+      'Urinary tract infections and lower urinary tract conditions demand high tissue-penetrating, evidence-backed formulations. Glint Pharmaceuticals provides focused access to extended-release oral penem therapy, cephalosporin combinations, Proteolytic Enzyme Therapy, and Proton Pump Inhibitors.',
     clinicalFocus: [
       'Complicated & recurrent urinary tract infections (UTIs)',
       'Resistant gram-positive & gram-negative bacterial coverage',
-      'Adjunct recovery & gastro-protection during antimicrobial courses',
+      'Adjunct recovery & Proton Pump Inhibitor (PPI) support during antimicrobial courses',
     ],
     conditions: ['Acute & Recurrent UTI', 'Prostatitis', 'Pyelonephritis', 'Resistant Bacterial Infections'],
     formulations: ['Extended-release tablets', 'Film-coated & enteric tablets', 'Sustained-release capsules'],
@@ -98,13 +98,13 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     id: 'nephrology',
     name: 'Nephrology',
     image: '/images/division-nephrology.jpg',
-    shortDesc: 'Renal-conscious antimicrobials, anti-edema therapy, and gastro-protective formulations.',
+    shortDesc: 'Renal-conscious antimicrobials, Proteolytic Enzyme Therapy, and Proton Pump Inhibitors.',
     overview:
-      'Glint Pharmaceuticals supports nephrology specialists with reliable, quality-verified formulations covering urinary and systemic infection management, inflammation recovery, and acid-peptic gastro-protection.',
+      'Glint Pharmaceuticals supports Nephrology specialists with reliable, Quality-Verified formulations covering urinary and systemic infection management, Proteolytic Enzyme Therapy, and Proton Pump Inhibitors.',
     clinicalFocus: [
       'Urinary & systemic infection management support',
-      'Tissue swelling & inflammatory recovery therapy',
-      'Gastro-protective care for long-term regimens',
+      'Tissue swelling & inflammatory recovery with Proteolytic Enzyme Therapy',
+      'Proton Pump Inhibitor (PPI) care for long-term regimens',
     ],
     conditions: ['Urinary Tract Infections', 'Systemic Bacterial Care', 'Post-Procedure Swelling', 'Acid-Peptic Care'],
     formulations: ['Extended-release tablets', 'Film-coated & enteric tablets', 'Sustained-release capsules'],
@@ -116,7 +116,7 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-general-medicine.jpg',
     shortDesc: 'Essential primary-care medicines covering infection, pain relief, and acid-peptic care.',
     overview:
-      'Our General Medicine division anchors everyday clinical practice with dependable formulations spanning proteolytic enzyme therapy, topical and oral pain relief, broad-spectrum antimicrobials, and enteric-coated proton pump inhibitors.',
+      'Our General Medicine division anchors everyday clinical practice with dependable Quality formulations spanning Proteolytic Enzyme Therapy, topical and oral pain relief, broad-spectrum antimicrobials, and enteric-coated Proton Pump Inhibitors.',
     clinicalFocus: [
       'GERD, hyperacidity & functional dyspepsia management',
       'Acute community bacterial infection care',
@@ -183,7 +183,7 @@ export const PRODUCTS: ProductItem[] = [
     strength: '1,00,000 Armour Units (Approx. 6:1)',
     packSize: '10 x 10 Tablets',
     description:
-      'Enteric-coated oral proteolytic enzyme tablet (1,00,000 Armour Units, Trypsin & Chymotrypsin ~6:1) supporting faster resolution of edema, inflammation, bruising, and post-surgical recovery.',
+      'Enteric-coated Proteolytic Enzyme Therapy tablet (1,00,000 Armour Units, Trypsin & Chymotrypsin ~6:1) supporting faster resolution of edema, inflammation, bruising, and post-surgical recovery.',
     indications: [
       'Post-operative edema, swelling & incision discomfort',
       'Traumatic soft-tissue inflammation & sprains',
@@ -238,15 +238,15 @@ export const PRODUCTS: ProductItem[] = [
     strength: '200 mg ER / 20 mg EC',
     packSize: '10 x 10 Capsules',
     description:
-      'Once-daily extended-release anti-inflammatory analgesic (Aceclofenac IP 200 mg ER pellets) paired with enteric-coated Rabeprazole Sodium IP 20 mg for sustained musculoskeletal relief with gastro-protection.',
+      'Aceclofenac 200 mg Extended Release is a non-steroidal anti-inflammatory drug (NSAID) used to relieve pain, inflammation, and swelling. Rabeprazole is a Proton Pump Inhibitor (PPI) medicine that reduces stomach acid production.',
     indications: [
       'Osteoarthritis, rheumatoid arthritis & ankylosing spondylitis',
       'Acute low back pain & cervical spondylosis',
-      'Prolonged NSAID therapy requiring GI mucosal protection',
+      'Prolonged NSAID therapy requiring Proton Pump Inhibitor (PPI) acid suppression',
     ],
     keyBenefits: [
-      'Extended-release aceclofenac 200 mg delivers consistent pain relief',
-      'Enteric-coated rabeprazole 20 mg protects gastric mucosa',
+      'Aceclofenac 200 mg Extended Release relieves pain, inflammation, and swelling',
+      'Rabeprazole 20 mg (EC) is a Proton Pump Inhibitor (PPI) that reduces stomach acid production',
       'Swallow-whole capsule supports simple daily adherence',
     ],
     prescriptionStatus: 'Rx · Schedule H Prescription Drug',
@@ -274,7 +274,7 @@ export const PRODUCTS: ProductItem[] = [
     keyBenefits: [
       'Synergistic beta-lactamase inhibition overcomes resistant strains',
       'Moisture-barrier Alu-Alu blister preserves potency',
-      'Manufactured at WHO-GMP certified facility',
+      'Sourced from WHO-GMP Certified Quality Facilities',
     ],
     prescriptionStatus: 'Rx · Schedule H Prescription Drug',
     storageCondition:
@@ -293,11 +293,11 @@ export const PRODUCTS: ProductItem[] = [
     strength: '40 mg EC / 30 mg SR',
     packSize: '10 x 10 Capsules',
     description:
-      'Sustained-release acid-suppressing proton pump inhibitor (Esomeprazole 40 mg EC pellets) combined with prokinetic Domperidone IP 30 mg (SR pellets) for effective relief from GERD, hyperacidity, nausea, and dyspepsia.',
+      'Enteric-coated Proton Pump Inhibitor (Esomeprazole 40 mg EC pellets) combined with prokinetic Domperidone IP 30 mg (SR pellets) that reduces stomach acid production for effective relief from GERD, hyperacidity, nausea, and dyspepsia.',
     indications: [
       'Gastroesophageal reflux disease (GERD) & acid reflux',
       'Heartburn, nausea, bloating & delayed gastric emptying',
-      'Co-prescription gastro-protection with NSAIDs or antibiotics',
+      'Co-prescription Proton Pump Inhibitor (PPI) therapy with NSAIDs or antibiotics',
     ],
     keyBenefits: [
       'Dual-action acid suppression and prokinetic motility support',
@@ -352,7 +352,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     period: 'Foundation',
     title: 'Built on Trust & Quality',
     summary:
-      'Glint Pharmaceuticals was established in Hyderabad with a singular focus: bringing quality-assured pharmaceutical formulations to healthcare professionals through transparent, ethical marketing.',
+      'Glint Pharmaceuticals was established in Hyderabad with a singular focus: bringing Quality-Assured Pharmaceutical formulations to HealthCare Professionals through transparent, ethical Marketing.',
     metric: 'WHO-GMP Certified Partners',
   },
   {
@@ -370,16 +370,16 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     period: 'Growth Phase II',
     title: 'Regional Market Reach',
     summary:
-      'Strengthened quality handling, batch traceability, and responsive medical support serving hospitals, clinics, and retail pharmacies.',
+      'Strengthened Quality handling, batch traceability, and responsive medical support serving Hospitals, Clinics, and Pharmacies.',
     metric: 'Hyderabad Head Office',
   },
   {
     id: 'continued-growth',
     stage: 'Continued Growth',
     period: 'Present & Future',
-    title: 'Advancing Accessible Healthcare',
+    title: 'Advancing Accessible HealthCare',
     summary:
-      'Continuously onboarding specialized formulations to make quality medicines reliably accessible where patients need them most.',
+      'Continuously onboarding specialized formulations to make Quality Medicines reliably accessible where patients need them most.',
     metric: 'Expanding Regional Network',
   },
 ];

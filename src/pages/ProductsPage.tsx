@@ -50,7 +50,7 @@ export const ProductsPage: React.FC = () => {
               Product Portfolio
             </h1>
             <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-              Quality-assured pharmaceutical formulations marketed across Orthopedic, General
+              Quality-Assured Pharmaceutical formulations marketed across Orthopedic, General
               Surgery, Urology, Nephrology, and General Medicine.
             </p>
           </div>

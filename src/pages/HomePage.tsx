@@ -48,21 +48,21 @@ const HOME_SHOWCASE_SLIDES = [
 
 const PHARMA_STANDARDS = [
   {
-    title: 'WHO-GMP Sourcing',
+    title: 'WHO-GMP Quality Partners',
     description:
-      'Every formulation is sourced exclusively from certified, audited manufacturing partners adhering to strict quality protocols.',
+      'Every formulation is sourced exclusively from certified, audited Quality Partners adhering to strict WHO-GMP protocols.',
     Icon: ShieldCheck,
   },
   {
     title: 'Temperature-Safe Handling',
     description:
-      'Temperature-monitored storage below 25°C aligned with quality standards to preserve product potency.',
+      'Temperature-monitored storage below 25°C aligned with Quality standards to preserve product potency.',
     Icon: ThermometerSnowflake,
   },
   {
     title: 'Batch Traceability & CoA',
     description:
-      'Full batch-level documentation, expiry controls, and Certificate of Analysis verification supporting hospital compliance.',
+      'Full batch-level documentation, expiry controls, and Certificate of Analysis verification supporting Hospital compliance.',
     Icon: ClipboardCheck,
   },
   {
@@ -75,21 +75,30 @@ const PHARMA_STANDARDS = [
 
 const HOME_SLIDE_INTERVAL_MS = 3000;
 
-const CAPABILITIES = [
+const MARKETING_PILLARS = [
   {
     number: '01',
-    title: 'Pharmaceutical Marketing',
-    description: 'Strategic product positioning and ethical market development.',
+    title: 'Scientific Brand Positioning',
+    description:
+      'Evidence-led Pharmaceutical Marketing aligned with real clinical needs and specialist prescribing protocols.',
   },
   {
     number: '02',
-    title: 'Quality-First Portfolio',
-    description: 'WHO-GMP certified formulations across five specialized divisions.',
+    title: 'Specialist Engagement',
+    description:
+      'Focused detailing across Orthopedic, General Surgery, Urology, Nephrology, and General Medicine divisions.',
   },
   {
     number: '03',
-    title: 'Healthcare Partnerships',
-    description: 'Collaborating with doctors, clinics, and hospitals for better care.',
+    title: 'Quality-Assured Portfolio',
+    description:
+      'WHO-GMP Certified formulations backed by clear clinical composition, pack standards, and safety documentation.',
+  },
+  {
+    number: '04',
+    title: 'Responsive Field Support',
+    description:
+      'Direct coordination with Hospitals, Clinics, and Pharmacies across the HealthCare Industry.',
   },
 ];
 
@@ -194,18 +203,18 @@ export const HomePage: React.FC = () => {
 
               <h1
                 style={{ transitionDelay: '130ms' }}
-                className={`text-[31px] sm:text-[48px] lg:text-[54px] xl:text-[60px] font-bold text-[#0E3A23] leading-[1.12] tracking-[-0.02em] ${heroMotion}`}
+                className={`text-[30px] sm:text-[46px] lg:text-[52px] xl:text-[58px] font-bold text-[#0E3A23] leading-[1.13] tracking-[-0.02em] ${heroMotion}`}
               >
-                Building trusted connections in{' '}
-                <span className="italic font-semibold text-[#4E7D2A]">healthcare</span>
+                Building Trusted Connections in the{' '}
+                <span className="italic font-semibold text-[#4E7D2A]">HealthCare Industry</span>
               </h1>
 
               <p
                 style={{ transitionDelay: '220ms' }}
                 className={`mt-4 sm:mt-5 text-[14.5px] sm:text-[17px] text-[#4A5D52] leading-relaxed max-w-[540px] ${heroMotion}`}
               >
-                A pharmaceutical marketing company dedicated to connecting quality medicines to
-                healthcare.
+                A Pharmaceutical Marketing Company dedicated to delivering Quality Medicines to
+                HealthCare Professionals and Patients across the Industry.
               </p>
 
               <div
@@ -288,9 +297,9 @@ export const HomePage: React.FC = () => {
               <p className="text-[15px] sm:text-[17px] lg:text-[18.5px] font-medium text-[#0E3A23] leading-snug tracking-[-0.01em]">
                 Welcome to one of the{' '}
                 <span className="font-semibold text-[#4E7D2A]">
-                  fastest growing marketing companies
+                  Fastest Growing Marketing Companies
                 </span>{' '}
-                in the pharmaceutical industry.
+                in the Pharmaceutical Industry.
               </p>
             </div>
           </Reveal>
@@ -406,11 +415,11 @@ export const HomePage: React.FC = () => {
                 Who We Are
               </p>
               <h2 className="text-[24px] sm:text-[34px] font-bold text-[#0E3A23] tracking-tight leading-snug">
-                A trusted partner in pharmaceutical growth
+                A Trusted Partner in Pharmaceutical Growth
               </h2>
               <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed max-w-2xl">
-                Glint Pharmaceuticals is a pharmaceutical marketing company focused on improving
-                access to quality medicines through trusted healthcare partnerships.
+                Glint Pharmaceuticals is a Pharmaceutical Marketing Company dedicated to delivering
+                Quality Medicines across five focused therapeutic specialties.
               </p>
               <Link
                 to="/about"
@@ -424,49 +433,70 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Our Capabilities */}
+      {/* Dedicated Pharmaceutical Marketing Module */}
       <section className="w-full bg-white border-y border-[#E5ECE2]">
         <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-            <Reveal className="lg:col-span-3">
-              <h2 className="text-[24px] sm:text-[30px] font-bold text-[#0E3A23] leading-tight tracking-tight">
-                Our <span className="sm:hidden">Capabilities</span>
-                <span className="hidden sm:inline">
-                  <br />
-                  Capabilities
-                </span>
-              </h2>
-              <div className="mt-2.5 sm:mt-3 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
-              <p className="mt-2.5 sm:mt-3 text-[13.5px] text-[#5A6B60] leading-relaxed">
-                Creating value through quality-assured formulations and strategic healthcare partnerships.
+          <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8 sm:mb-10">
+            <div className="max-w-2xl">
+              <p className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#4E7D2A] mb-1.5">
+                Pharmaceutical Marketing Excellence
               </p>
-            </Reveal>
-
-            <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-0">
-              {CAPABILITIES.map((cap, idx) => (
-                <Reveal
-                  key={cap.number}
-                  delay={idx * 130}
-                  className={`group rounded-xl border border-[#E5ECE2] bg-white shadow-2xs md:shadow-none p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 ${
-                    idx > 0 ? 'md:border-l md:border-[#E5ECE2] md:pl-8 xl:pl-10' : ''
-                  } md:pr-6 xl:pr-8`}
-                >
-                  <div className="flex items-baseline gap-3 md:block">
-                    <span className="text-[24px] md:text-[32px] font-bold text-[#9DB892] md:text-[#B8CBB0] group-hover:text-[#4E7D2A] transition-colors duration-300 tracking-tight leading-none shrink-0">
-                      {cap.number}
-                    </span>
-                    <h3 className="md:mt-3 text-[16.5px] md:text-[18px] font-bold text-[#0E3A23] leading-snug">
-                      {cap.title}
-                    </h3>
-                  </div>
-                  <div className="hidden md:block mt-2.5 h-[2px] w-7 rounded-full bg-[#4E7D2A]/40 group-hover:w-14 group-hover:bg-[#4E7D2A] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-                  <p className="mt-1.5 md:mt-2.5 text-[13.5px] md:text-[14.5px] text-[#4A5D52] leading-relaxed pl-9 md:pl-0">
-                    {cap.description}
-                  </p>
-                </Reveal>
-              ))}
+              <h2 className="text-[24px] sm:text-[32px] font-bold text-[#0E3A23] leading-tight tracking-tight">
+                How We Build Trusted Brands in the HealthCare Industry
+              </h2>
+              <div className="mt-2.5 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
             </div>
+            <p className="text-[13.5px] sm:text-[14.5px] text-[#5A6B60] leading-relaxed max-w-md">
+              Focused, ethical Pharmaceutical Marketing built around Quality formulations, clear
+              clinical communication, and dependable specialty coverage.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {MARKETING_PILLARS.map((pillar, idx) => (
+              <Reveal key={pillar.number} delay={idx * 90}>
+                <div className="glass-surface group h-full rounded-2xl p-5 sm:p-6 hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                  <span className="text-[28px] sm:text-[32px] font-bold text-[#B8CBB0] group-hover:text-[#4E7D2A] transition-colors duration-300 tracking-tight leading-none">
+                    {pillar.number}
+                  </span>
+                  <h3 className="mt-3.5 text-[16.5px] sm:text-[17.5px] font-bold text-[#0E3A23] leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <div className="mt-2.5 h-[2px] w-7 rounded-full bg-[#4E7D2A]/40 group-hover:w-14 group-hover:bg-[#4E7D2A] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+                  <p className="mt-3 text-[13.5px] sm:text-[14px] text-[#4A5D52] leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
+
+          {/* Interactive Specialty Coverage Strip inside Marketing Module */}
+          <Reveal delay={160} className="mt-6 sm:mt-8">
+            <div className="rounded-2xl border border-[#E5ECE2] bg-white px-5 py-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#4E7D2A] mr-1">
+                  Active Marketing Divisions:
+                </span>
+                {THERAPEUTIC_AREAS.map((area) => (
+                  <Link
+                    key={area.id}
+                    to={`/therapeutic-areas?area=${area.id}`}
+                    className="rounded-full bg-[#EAF3E4] px-3.5 py-1 text-[12px] font-semibold text-[#0E3A23] hover:bg-[#0E3A23] hover:text-white transition-colors"
+                  >
+                    {area.name}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                to="/products"
+                className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0E3A23] hover:text-[#4E7D2A] transition-colors shrink-0"
+              >
+                <span>Explore Full Portfolio</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -485,11 +515,11 @@ export const HomePage: React.FC = () => {
                   Our Approach
                 </p>
                 <h2 className="text-[24px] sm:text-[34px] font-bold leading-tight tracking-tight">
-                  Committed to quality, driven by care.
+                  Committed to Quality, Driven by Care.
                 </h2>
                 <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[16px] text-white/85 leading-relaxed max-w-[520px]">
-                  A partnership-driven approach that ensures the right products reach the right
-                  healthcare providers reliably and safely.
+                  A science-led Pharmaceutical Marketing approach ensuring the right formulations
+                  support the right HealthCare Professionals reliably and safely.
                 </p>
                 <div className="mt-5 sm:mt-6">
                   <Link
@@ -536,8 +566,7 @@ export const HomePage: React.FC = () => {
               <div className="mt-2.5 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
             </div>
             <p className="text-[13.5px] sm:text-[14.5px] text-[#5A6B60] max-w-md">
-              Specialized pharmaceutical marketing and dependable supply across five focused
-              healthcare divisions.
+              Specialized Pharmaceutical Marketing across five focused HealthCare divisions.
             </p>
           </Reveal>
 

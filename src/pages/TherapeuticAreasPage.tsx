@@ -40,8 +40,9 @@ export const TherapeuticAreasPage: React.FC = () => {
               Therapeutic Areas
             </h1>
             <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-              Focused pharmaceutical marketing and dependable supply across five core clinical
-              specialties: Orthopedic, General Surgery, Urology, Nephrology, and General Medicine.
+              Focused Pharmaceutical Marketing of Quality-Assured formulations across five core
+              clinical specialties: Orthopedic, General Surgery, Urology, Nephrology, and General
+              Medicine.
             </p>
           </div>
         </div>

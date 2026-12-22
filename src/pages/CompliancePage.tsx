@@ -133,7 +133,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
           {[
             {
               title: 'WHO-GMP & ISO 9001:2015 Partners',
-              desc: 'All marketed formulations are manufactured by certified partner facilities adhering to WHO-GMP and ISO quality standards.',
+              desc: 'All marketed formulations are sourced from certified partner facilities adhering to WHO-GMP and ISO Quality standards.',
               Icon: ShieldCheck,
             },
             {
@@ -143,7 +143,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
             },
             {
               title: 'Batch Traceability & CoA',
-              desc: 'Every dispatched lot carries full batch numbering, manufacturing/expiry control, and supporting Certificate of Analysis documentation.',
+              desc: 'Every dispatched lot carries full batch numbering, batch/expiry control, and supporting Certificate of Analysis documentation.',
               Icon: FileCheck2,
             },
           ].map(({ title, desc, Icon }) => (

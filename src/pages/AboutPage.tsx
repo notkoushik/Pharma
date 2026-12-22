@@ -7,12 +7,12 @@ import { JOURNEY_MILESTONES } from '../data/pharmaData';
 const PILLARS = [
   {
     title: 'Our Vision',
-    description: 'To be a trusted partner in advancing accessible healthcare.',
+    description: 'To be a trusted partner in advancing accessible HealthCare across the Industry.',
     Icon: Target,
   },
   {
     title: 'Our Mission',
-    description: 'To make quality pharmaceutical products readily available through strong partnerships.',
+    description: 'To make Quality Pharmaceutical Products readily available through ethical Pharmaceutical Marketing.',
     Icon: Flag,
   },
   {
@@ -97,7 +97,8 @@ export const AboutPage: React.FC = () => {
                 About Us
               </h1>
               <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed max-w-[480px]">
-                A pharmaceutical marketing company focused on enhancing access to quality medicines.
+                A Pharmaceutical Marketing Company focused on enhancing access to Quality Medicines
+                across the HealthCare Industry.
               </p>
 
               {/* Subtle editorial slide indicator summary */}
@@ -238,17 +239,18 @@ export const AboutPage: React.FC = () => {
               Our Story
             </p>
             <h2 className="text-[24px] sm:text-[34px] font-bold text-[#0E3A23] tracking-tight leading-snug">
-              Committed to trusted healthcare access
+              Committed to Trusted HealthCare Access
             </h2>
             <div className="mt-2.5 sm:mt-3 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
             <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-[15.5px] text-[#4A5D52] leading-relaxed">
-              Glint Pharmaceuticals was founded with a clear focus &mdash; to make quality medicines
-              accessible to healthcare through a responsible and science-focused approach.
+              Glint Pharmaceuticals was founded with a clear focus &mdash; to make Quality Medicines
+              accessible across the HealthCare Industry through a responsible and science-focused
+              Marketing approach.
             </p>
             <p className="mt-3.5 sm:mt-4 text-[14.5px] sm:text-[15px] text-[#5A6B60] leading-relaxed">
-              With a steadfast commitment to regulatory integrity, supply chain transparency, and
-              scientific engagement, we support clinicians, pharmacies, and hospital systems in
-              delivering consistent patient care.
+              With a steadfast commitment to regulatory integrity, Quality documentation
+              transparency, and scientific engagement, we support Clinicians, Hospitals, and
+              Pharmacies in delivering consistent patient care.
             </p>
           </Reveal>
 

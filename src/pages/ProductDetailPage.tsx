@@ -72,11 +72,11 @@ export const ProductDetailPage: React.FC = () => {
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[12px] text-[#4A5D52]">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3E4] px-3.5 py-1.5 font-semibold text-[#0E3A23]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#4E7D2A]" />
-                WHO-GMP Certified Sourcing
+                WHO-GMP Certified Quality
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6D8] bg-white px-3.5 py-1.5 font-medium text-[#3D5245]">
                 <Thermometer className="w-3.5 h-3.5 text-[#4E7D2A]" />
-                GDP Storage Below 25°C
+                Temperature-Controlled Below 25°C
               </span>
             </div>
           </div>
@@ -194,7 +194,7 @@ export const ProductDetailPage: React.FC = () => {
 
             <p className="mt-6 text-[12px] text-[#5A6B60] leading-relaxed border-t border-[#EDF2EA] pt-4">
               <strong>Disclaimer:</strong> Product information presented here is for reference by
-              healthcare professionals and pharmacies. Always use strictly as directed by a
+              HealthCare Professionals and Pharmacies. Always use strictly as directed by a
               Registered Medical Practitioner.
             </p>
           </div>
