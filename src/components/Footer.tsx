@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-[12px] sm:text-[12.5px] text-[#5A6B60]">
+        <div className="pt-5 pb-14 sm:pb-2 sm:pr-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-[12px] sm:text-[12.5px] text-[#5A6B60]">
           <p>&copy; 2026 Glint Pharmaceuticals. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link to="/quality-compliance" className="hover:text-[#0E3A23] transition-colors">
