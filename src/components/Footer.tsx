@@ -1,15 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Globe, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { GlintLogo } from './GlintLogo';
+import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppButton';
 
 const FOOTER_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Therapeutic Areas', to: '/therapeutic-areas' },
   { label: 'Products', to: '/products' },
+  { label: 'Quality & Safety', to: '/quality-compliance' },
   { label: 'Contact', to: '/contact' },
 ];
+
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(
+    'D.No 6-1/10, Sai Ram Nagar Colony, Kistareddypet, Ameenpur, Patancheruvu, Sangareddy, Hyderabad 502032'
+  );
 
 export const Footer: React.FC = () => {
   return (
@@ -43,30 +51,33 @@ export const Footer: React.FC = () => {
             >
               <Phone className="w-4 h-4" />
             </a>
-            <Link
-              to="/contact"
-              aria-label="Contact via Email"
+            <a
+              href={getWhatsAppUrl('Hello Glint Pharmaceuticals, I would like to connect.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="w-9 h-9 rounded-full bg-[#EAF3E4] text-[#0E3A23] inline-flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:glintpharmaceuticals@gmail.com"
+              aria-label="Email Glint Pharmaceuticals"
               className="w-9 h-9 rounded-full bg-[#EAF3E4] text-[#0E3A23] inline-flex items-center justify-center hover:bg-[#0E3A23] hover:text-white transition-colors"
             >
               <Mail className="w-4 h-4" />
-            </Link>
-            <a
-              href="#top"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              aria-label="Back to top"
-              className="w-9 h-9 rounded-full bg-[#EAF3E4] text-[#0E3A23] inline-flex items-center justify-center hover:bg-[#0E3A23] hover:text-white transition-colors"
-            >
-              <Globe className="w-4 h-4" />
             </a>
           </div>
         </div>
 
         {/* Official Registered Address & Direct Contact Row */}
         <div className="py-4 border-b border-[#EDF2EA] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-[12.5px] sm:text-[13px] text-[#4A5D52]">
-          <div className="flex items-start sm:items-center gap-2">
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start sm:items-center gap-2 hover:text-[#0E3A23] transition-colors"
+          >
             <MapPin className="w-4 h-4 text-[#4E7D2A] shrink-0 mt-0.5 sm:mt-0" />
             <span>
               <strong className="font-semibold text-[#0E3A23]">GLINT PHARMACEUTICALS</strong>
@@ -74,7 +85,7 @@ export const Footer: React.FC = () => {
               D.No : 6-1/10, Sai Ram Nagar Colony, Kistareddypet, Ameenpur, Patancheruvu,
               Sangareddy, Hyderabad &ndash; 502032.
             </span>
-          </div>
+          </a>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 shrink-0">
             <a
@@ -85,23 +96,27 @@ export const Footer: React.FC = () => {
               <span>8688353005</span>
             </a>
             <a
-              href="mailto:contact@glintpharma.com"
-              className="inline-flex items-center gap-1.5 font-medium text-[#3D5245] hover:text-[#0E3A23] transition-colors"
+              href="mailto:glintpharmaceuticals@gmail.com"
+              className="inline-flex items-center gap-1.5 font-medium text-[#3D5245] hover:text-[#0E3A23] transition-colors break-all"
             >
-              <Mail className="w-3.5 h-3.5 text-[#4E7D2A]" />
-              <span>contact@glintpharma.com</span>
+              <Mail className="w-3.5 h-3.5 text-[#4E7D2A] shrink-0" />
+              <span>glintpharmaceuticals@gmail.com</span>
             </a>
           </div>
         </div>
 
         <div className="pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-[12px] sm:text-[12.5px] text-[#5A6B60]">
           <p>&copy; 2026 Glint Pharmaceuticals. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link to="/about" className="hover:text-[#0E3A23] transition-colors">
-              Quality &amp; Compliance
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <Link to="/quality-compliance" className="hover:text-[#0E3A23] transition-colors">
+              Quality &amp; Pharmacovigilance
             </Link>
             <span aria-hidden="true">|</span>
-            <Link to="/contact" className="hover:text-[#0E3A23] transition-colors">
+            <Link to="/privacy-policy" className="hover:text-[#0E3A23] transition-colors">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">|</span>
+            <Link to="/terms" className="hover:text-[#0E3A23] transition-colors">
               Terms of Use
             </Link>
           </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { WhatsAppIcon, getWhatsAppUrl } from '../components/WhatsAppButton';
 import { THERAPEUTIC_AREAS } from '../data/pharmaData';
@@ -86,17 +86,40 @@ export const ContactPage: React.FC = () => {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h2 className="mt-5 text-[22px] sm:text-[24px] font-bold text-[#0E3A23]">
-                    Inquiry Received
+                    Inquiry Ready to Send
                   </h2>
                   <p className="mt-2.5 text-[14.5px] sm:text-[15px] text-[#4A5D52] max-w-md mx-auto leading-relaxed">
                     Thank you, <span className="font-semibold text-[#0E3A23]">{form.fullName}</span>.
-                    Our coordination desk has logged your inquiry for{' '}
-                    <span className="font-semibold text-[#0E3A23]">{form.organization}</span>.
+                    Send your prepared inquiry directly via WhatsApp or Email so our team receives it immediately.
                   </p>
                   <div className="mt-5 inline-block rounded-xl bg-white border border-[#DCE6D8] px-4 py-2.5 text-[13px] text-[#0E3A23]">
                     Reference ID: <span className="font-bold text-[#4E7D2A]">{submittedRef}</span>
                   </div>
-                  <div className="mt-7">
+                  <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a
+                      href={getWhatsAppUrl(
+                        `Inquiry Ref: ${submittedRef}\nName: ${form.fullName}\nOrganization: ${form.organization} (${form.organizationType})\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\nTopic: ${form.interest}\nMessage: ${form.message || 'Please share details.'}`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-[#1EBE5D]"
+                    >
+                      <WhatsAppIcon className="w-5 h-5" />
+                      <span>Send on WhatsApp</span>
+                    </a>
+                    <a
+                      href={`mailto:glintpharmaceuticals@gmail.com?subject=${encodeURIComponent(
+                        `[${submittedRef}] ${form.interest} — ${form.organization}`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${form.fullName}\nOrganization: ${form.organization} (${form.organizationType})\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\nTopic: ${form.interest}\n\nMessage:\n${form.message || 'Please share details.'}`
+                      )}`}
+                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-[#144D2F]"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Send via Email</span>
+                    </a>
+                  </div>
+                  <div className="mt-5">
                     <button
                       type="button"
                       onClick={() => {
@@ -111,9 +134,9 @@ export const ContactPage: React.FC = () => {
                           message: '',
                         });
                       }}
-                      className="w-full sm:w-auto min-h-[44px] rounded-full bg-[#0E3A23] px-6 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#144D2F]"
+                      className="text-[13px] font-semibold text-[#5A6B60] hover:text-[#0E3A23] underline underline-offset-4"
                     >
-                      Submit Another Inquiry
+                      Start Another Inquiry
                     </button>
                   </div>
                 </div>
@@ -279,6 +302,15 @@ export const ContactPage: React.FC = () => {
                       <br />
                       Sangareddy, Hyderabad &ndash; 502032.
                     </p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=D.No%206-1%2F10%2C%20Sai%20Ram%20Nagar%20Colony%2C%20Kistareddypet%2C%20Ameenpur%2C%20Patancheruvu%2C%20Sangareddy%2C%20Hyderabad%20502032"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#9BC47D] hover:text-white transition-colors"
+                    >
+                      <span>View on Google Maps</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
 
@@ -300,10 +332,10 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <p className="font-semibold">Trade &amp; Medical Desk</p>
                     <a
-                      href="mailto:contact@glintpharma.com"
-                      className="inline-block text-white/90 hover:text-white hover:underline underline-offset-4 mt-0.5"
+                      href="mailto:glintpharmaceuticals@gmail.com"
+                      className="inline-block text-white/90 hover:text-white hover:underline underline-offset-4 mt-0.5 break-all"
                     >
-                      contact@glintpharma.com
+                      glintpharmaceuticals@gmail.com
                     </a>
                   </div>
                 </div>

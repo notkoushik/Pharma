@@ -99,7 +99,7 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-nephrology.jpg',
     shortDesc: 'Renal-calibrated nutrition, phosphate balance, and chronic kidney care formulations.',
     overview:
-      'Chronic kidney disease requires consistent, traceable, renal-safe therapies. We partner with certified manufacturers to supply keto-analogue nutritional therapy, calcium-free phosphate binders, and supportive formulations backed by strict batch verification.',
+      'Chronic kidney disease requires consistent, traceable, renal-safe therapies. Glint Pharmaceuticals is actively expanding its Nephrology division in partnership with certified WHO-GMP & ISO 9001:2015 manufacturers to serve dialysis units and nephrology specialists.',
     clinicalFocus: [
       'Chronic kidney disease (CKD) nutritional preservation',
       'Hyperphosphatemia & renal bone-mineral balance',
@@ -215,7 +215,7 @@ export const PRODUCTS: ProductItem[] = [
     areaId: 'general-surgery',
     areaName: 'General Surgery',
     dosageForm: 'Tablets',
-    strength: 'Oral Proteolytic Enzyme',
+    strength: 'As per approved pack label',
     packSize: '10 x 10 Tablets',
     description:
       'Oral proteolytic enzyme tablet supporting faster resolution of post-surgical edema, inflammation, bruising, and soft-tissue trauma recovery.',
@@ -241,7 +241,7 @@ export const PRODUCTS: ProductItem[] = [
     areaId: 'orthopedic',
     areaName: 'Orthopedic',
     dosageForm: 'Capsules',
-    strength: 'ER / EC Combination',
+    strength: 'As per approved pack label',
     packSize: '10 x 10 Capsules',
     description:
       'Once-daily extended-release anti-inflammatory analgesic paired with enteric-coated rabeprazole for sustained musculoskeletal pain relief with built-in gastro-protection.',
@@ -284,52 +284,6 @@ export const PRODUCTS: ProductItem[] = [
     storageCondition: 'Store below 25°C in a cool, dry place away from direct sunlight.',
     image: '/images/med-esolight-d40.jpg',
   },
-  {
-    id: 'glint-neph-01',
-    name: 'Glintketo Alpha',
-    genericName: 'Alpha Ketoanalogue Essential Amino Acids',
-    areaId: 'nephrology',
-    areaName: 'Nephrology',
-    dosageForm: 'Tablets',
-    strength: '630 mg Equivalent',
-    packSize: '10 x 10 Alu-Alu Strip',
-    description:
-      'Renal nutritional therapy tablet manufactured under strict WHO-GMP protocols to support protein metabolism and nutritional balance in chronic kidney care.',
-    indications: [
-      'Nutritional therapy in chronic kidney disease (CKD)',
-      'Adjunct to protein-restricted renal diets',
-    ],
-    keyBenefits: [
-      'Supports essential amino acid synthesis with minimal nitrogen load',
-      'Moisture-resistant Alu-Alu strip packaging',
-    ],
-    prescriptionStatus: 'Rx · Prescription Formulation',
-    storageCondition: 'Store below 25°C, protect from light and humidity.',
-    image: '/images/product-box.jpg',
-  },
-  {
-    id: 'glint-neph-02',
-    name: 'Glintsev 800',
-    genericName: 'Sevelamer Carbonate 800 mg',
-    areaId: 'nephrology',
-    areaName: 'Nephrology',
-    dosageForm: 'Tablets',
-    strength: '800 mg',
-    packSize: '10 x 10 Blister Pack',
-    description:
-      'Calcium-free phosphate binder tablet distributed with full batch traceability for dialysis and chronic kidney disease care programs.',
-    indications: [
-      'Control of serum phosphorus in CKD patients on dialysis',
-      'Calcium-free phosphate management protocols',
-    ],
-    keyBenefits: [
-      'Reduces phosphate absorption without adding calcium load',
-      'Consistent WHO-GMP batch quality & traceability',
-    ],
-    prescriptionStatus: 'Rx · Prescription Formulation',
-    storageCondition: 'Store below 25°C in original moisture-barrier packaging.',
-    image: '/images/product-box.jpg',
-  },
 ];
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
@@ -339,13 +293,13 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     period: 'Foundation',
     title: 'Built on Trust & Quality',
     summary:
-      'Glint Pharmaceuticals was established with a singular mission: bridging certified pharmaceutical manufacturers and healthcare providers with transparent, dependable distribution.',
-    metric: 'WHO-GMP Partner Base',
+      'Glint Pharmaceuticals was established in Hyderabad with a singular focus: bridging certified pharmaceutical manufacturers and healthcare providers with transparent, dependable distribution.',
+    metric: 'WHO-GMP Certified Partners',
   },
   {
     id: 'market-development',
     stage: 'Market Development',
-    period: 'Expansion Phase I',
+    period: 'Growth Phase I',
     title: 'Strategic Therapeutic Positioning',
     summary:
       'Expanded scientific engagement across Orthopedic, General Surgery, Urology, Nephrology, and General Medicine segments with specialist prescribers.',
@@ -354,11 +308,11 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     id: 'network-expansion',
     stage: 'Network Expansion',
-    period: 'Expansion Phase II',
+    period: 'Growth Phase II',
     title: 'Regional Supply Resilience',
     summary:
-      'Established temperature-controlled regional hubs and real-time batch tracking to guarantee uninterrupted inventory across hospitals and pharmacies.',
-    metric: '99.2% On-Time Fulfillment',
+      'Strengthened GDP-aligned handling, batch traceability, and timely order fulfillment serving hospitals, clinics, and retail pharmacies.',
+    metric: 'Hyderabad Distribution Hub',
   },
   {
     id: 'continued-growth',
@@ -367,6 +321,6 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: 'Advancing Accessible Healthcare',
     summary:
       'Continuously onboarding specialized formulations and forging long-term manufacturing alliances to deliver quality medicines where patients need them most.',
-    metric: '250+ Healthcare Partners',
+    metric: 'Expanding Regional Network',
   },
 ];

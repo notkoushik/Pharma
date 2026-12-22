@@ -195,38 +195,50 @@ export const TherapeuticAreasPage: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                {areaProducts.map((product, idx) => (
-                  <Link
-                    key={product.id}
-                    to={`/products/${product.id}`}
-                    style={{ animationDelay: `${idx * 80}ms` }}
-                    className="animate-fade-up flex items-center gap-3.5 rounded-xl bg-white border border-[#E5ECE2] p-3 sm:p-3.5 hover:border-[#4E7D2A]/50 hover:-translate-y-0.5 hover:shadow-sm transition-all"
-                  >
-                    <div className="w-20 h-16 sm:w-24 sm:h-18 shrink-0 rounded-lg bg-white border border-[#EDF2EA] p-1 flex items-center justify-center overflow-hidden">
-                      <img
-                        src={product.image}
-                        alt={`${product.name} packaging`}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-[14.5px] sm:text-[15px] font-bold text-[#0E3A23] truncate">
-                            {product.name}
-                          </p>
-                          <p className="text-[12px] text-[#4A5D52] mt-0.5 line-clamp-2">
-                            {product.genericName}
-                          </p>
-                        </div>
-                        <span className="shrink-0 rounded-full bg-[#EAF3E4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E3A23]">
-                          {product.dosageForm}
-                        </span>
+                {areaProducts.length === 0 ? (
+                  <div className="rounded-xl bg-white border border-dashed border-[#C8D9C0] p-5 text-center">
+                    <p className="text-[14.5px] font-bold text-[#0E3A23]">
+                      Portfolio Expanding
+                    </p>
+                    <p className="mt-1.5 text-[13px] text-[#4A5D52] leading-relaxed">
+                      Upcoming WHO-GMP certified {activeArea.name} formulations are currently in
+                      pipeline. Contact our desk for upcoming launches and institutional inquiries.
+                    </p>
+                  </div>
+                ) : (
+                  areaProducts.map((product, idx) => (
+                    <Link
+                      key={product.id}
+                      to={`/products/${product.id}`}
+                      style={{ animationDelay: `${idx * 80}ms` }}
+                      className="animate-fade-up flex items-center gap-3.5 rounded-xl bg-white border border-[#E5ECE2] p-3 sm:p-3.5 hover:border-[#4E7D2A]/50 hover:-translate-y-0.5 hover:shadow-sm transition-all"
+                    >
+                      <div className="w-20 h-16 sm:w-24 sm:h-18 shrink-0 rounded-lg bg-white border border-[#EDF2EA] p-1 flex items-center justify-center overflow-hidden">
+                        <img
+                          src={product.image}
+                          alt={`${product.name} packaging`}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
-                      <p className="mt-1.5 text-[11.5px] text-[#5A6B60]">Pack: {product.packSize}</p>
-                    </div>
-                  </Link>
-                ))}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-[14.5px] sm:text-[15px] font-bold text-[#0E3A23] truncate">
+                              {product.name}
+                            </p>
+                            <p className="text-[12px] text-[#4A5D52] mt-0.5 line-clamp-2">
+                              {product.genericName}
+                            </p>
+                          </div>
+                          <span className="shrink-0 rounded-full bg-[#EAF3E4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E3A23]">
+                            {product.dosageForm}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[11.5px] text-[#5A6B60]">Pack: {product.packSize}</p>
+                      </div>
+                    </Link>
+                  ))
+                )}
               </div>
 
               <div className="mt-5">

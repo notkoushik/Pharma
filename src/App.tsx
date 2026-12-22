@@ -7,6 +7,7 @@ import { TherapeuticAreasPage } from './pages/TherapeuticAreasPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ContactPage } from './pages/ContactPage';
+import { CompliancePage } from './pages/CompliancePage';
 
 export const App: React.FC = () => {
   return (
@@ -57,6 +58,30 @@ export const App: React.FC = () => {
           element={
             <Layout>
               <ContactPage />
+            </Layout>
+          }
+        />
+        <Route
+          path="/quality-compliance"
+          element={
+            <Layout>
+              <CompliancePage section="quality" />
+            </Layout>
+          }
+        />
+        <Route
+          path="/privacy-policy"
+          element={
+            <Layout>
+              <CompliancePage section="privacy" />
+            </Layout>
+          }
+        />
+        <Route
+          path="/terms"
+          element={
+            <Layout>
+              <CompliancePage section="terms" />
             </Layout>
           }
         />
