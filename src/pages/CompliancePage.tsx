@@ -35,8 +35,8 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
           </div>
           <div>
             <h2 className="text-[19px] font-bold text-[#0E3A23] mb-2">2. How We Use Information</h2>
-            <p>
-              Inquiry information is used solely to communicate regarding product availability, institutional distribution, regulatory documentation, or safety/pharmacovigilance queries. We do not sell or share personal information with third-party marketers.
+            <p className="mt-2.5 text-[14.5px] sm:text-[15px] text-[#4A5D52] leading-relaxed">
+              Inquiry information is used solely to communicate regarding product availability, institutional orders, regulatory documentation, or safety/pharmacovigilance queries. We do not sell or share personal information with third-party marketers.
             </p>
           </div>
           <div>
@@ -82,7 +82,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
           <div>
             <h2 className="text-[19px] font-bold text-[#0E3A23] mb-2">1. Medical &amp; Prescription Disclaimer</h2>
             <p>
-              Product details on this website are intended strictly for informational reference by Registered Medical Practitioners (RMPs), hospitals, pharmacies, and licensed distribution partners. They are not a substitute for professional medical advice, diagnosis, or treatment. Prescription medicines must only be dispensed against a valid prescription from a qualified physician.
+              Product details on this website are intended strictly for informational reference by Registered Medical Practitioners (RMPs), hospitals, and pharmacies. They are not a substitute for professional medical advice, diagnosis, or treatment. Prescription medicines must only be dispensed against a valid prescription from a qualified physician.
             </p>
           </div>
           <div>
@@ -122,7 +122,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
               Quality, Compliance &amp; Pharmacovigilance
             </h1>
             <p className="mt-2.5 text-[15px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-              Our commitment to patient safety, WHO-GMP partner sourcing, Good Distribution Practices (GDP), and transparent adverse event reporting.
+              Our commitment to patient safety, WHO-GMP partner sourcing, quality storage standards, and transparent adverse event reporting.
             </p>
           </div>
         </div>
@@ -137,8 +137,8 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
               Icon: ShieldCheck,
             },
             {
-              title: 'Good Distribution Practice (GDP)',
-              desc: 'Products are stored and transported under controlled conditions below 25°C, protected from moisture and direct sunlight.',
+              title: 'Temperature-Controlled Storage',
+              desc: 'Products are stored under controlled conditions below 25°C, protected from moisture and direct sunlight.',
               Icon: ThermometerSnowflake,
             },
             {

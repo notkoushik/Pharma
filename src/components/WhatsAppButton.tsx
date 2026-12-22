@@ -13,7 +13,7 @@ export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-
 
 export const WhatsAppFloat: React.FC = () => {
   const url = getWhatsAppUrl(
-    'Hello Glint Pharmaceuticals, I would like to inquire about your products and distribution.'
+    'Hello Glint Pharmaceuticals, I would like to inquire about your products.'
   );
 
   return (

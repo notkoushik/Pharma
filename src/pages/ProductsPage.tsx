@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal';
 import {
   PRODUCTS,
   THERAPEUTIC_AREAS,
+  getProductsForArea,
   type TherapeuticAreaId,
 } from '../data/pharmaData';
 
@@ -22,16 +23,19 @@ export const ProductsPage: React.FC = () => {
   const [query, setQuery] = useState<string>('');
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((p) => {
-      const matchesArea = selectedArea === 'all' || p.areaId === selectedArea;
+    const base =
+      selectedArea === 'all'
+        ? PRODUCTS
+        : getProductsForArea(selectedArea as TherapeuticAreaId);
+    return base.filter((p) => {
       const matchesForm = selectedForm === 'All' || p.dosageForm === selectedForm;
       const q = query.trim().toLowerCase();
       const matchesQuery =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.genericName.toLowerCase().includes(q) ||
-        p.areaName.toLowerCase().includes(q);
-      return matchesArea && matchesForm && matchesQuery;
+        p.areaIds.some((id) => id.replace('-', ' ').includes(q));
+      return matchesForm && matchesQuery;
     });
   }, [selectedArea, selectedForm, query]);
 
@@ -46,7 +50,7 @@ export const ProductsPage: React.FC = () => {
               Product Portfolio
             </h1>
             <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-              Quality-assured pharmaceutical formulations distributed across Orthopedic, General
+              Quality-assured pharmaceutical formulations marketed across Orthopedic, General
               Surgery, Urology, Nephrology, and General Medicine.
             </p>
           </div>

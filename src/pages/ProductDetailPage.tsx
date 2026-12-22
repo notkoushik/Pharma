@@ -194,8 +194,8 @@ export const ProductDetailPage: React.FC = () => {
 
             <p className="mt-6 text-[12px] text-[#5A6B60] leading-relaxed border-t border-[#EDF2EA] pt-4">
               <strong>Disclaimer:</strong> Product information presented here is for reference by
-              healthcare professionals and distribution partners. Always use strictly as directed by
-              a Registered Medical Practitioner.
+              healthcare professionals and pharmacies. Always use strictly as directed by a
+              Registered Medical Practitioner.
             </p>
           </div>
         </div>

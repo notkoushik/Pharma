@@ -23,6 +23,7 @@ export interface ProductItem {
   genericName: string;
   areaId: TherapeuticAreaId;
   areaName: string;
+  areaIds: TherapeuticAreaId[];
   dosageForm: 'Tablets' | 'Capsules' | 'Gel / Topical' | 'Oral Suspension' | 'Sterile Vial';
   strength: string;
   packSize: string;
@@ -51,15 +52,15 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-orthopedic.jpg',
     shortDesc: 'Bone, joint, and musculoskeletal therapies supporting mobility and pain-free recovery.',
     overview:
-      'Musculoskeletal conditions and chronic joint pain affect patients across every age group. Glint Pharmaceuticals delivers WHO-GMP certified orthopedic formulations spanning extended-release anti-inflammatory analgesics with gastro-protection and fast-acting topical gels engineered for targeted relief.',
+      'Musculoskeletal conditions and chronic joint pain affect patients across every age group. Glint Pharmaceuticals markets quality-assured orthopedic formulations spanning anti-inflammatory analgesics with gastro-protection, enzyme therapy, topical gels, and targeted antimicrobial support.',
     clinicalFocus: [
       'Osteoarthritis & rheumatoid joint pain management',
       'Acute musculoskeletal inflammation, sprains & back pain',
       'Gastro-protected long-term analgesic adherence',
     ],
     conditions: ['Osteoarthritis', 'Low Back Pain', 'Cervical Spondylosis', 'Sports Sprains', 'Joint Stiffness'],
-    formulations: ['Extended-release capsules', 'Topical analgesic gels', 'Film-coated tablets'],
-    partnerCoverage: 'Orthopedic specialty centers, trauma units, physiotherapy clinics & retail pharmacies',
+    formulations: ['Extended-release capsules', 'Topical analgesic gels', 'Film-coated & enteric tablets'],
+    partnerCoverage: 'Orthopedic specialty centers, trauma units, physiotherapy clinics & pharmacies',
   },
   {
     id: 'general-surgery',
@@ -67,15 +68,15 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-general-surgery.jpg',
     shortDesc: 'Peri-operative antimicrobials, anti-edema enzymes, and post-surgical recovery therapies.',
     overview:
-      'Surgical outcomes depend on dependable infection control and rapid tissue recovery. Our General Surgery portfolio equips hospitals and surgical specialists with broad-spectrum beta-lactamase inhibitor antibiotics and oral proteolytic enzyme formulations sourced from certified manufacturing partners.',
+      'Surgical outcomes depend on dependable infection control and rapid tissue recovery. Our General Surgery portfolio supports hospitals and surgical specialists with broad-spectrum antimicrobials, oral proteolytic enzyme therapy, and gastro-protective care.',
     clinicalFocus: [
       'Surgical site infection prophylaxis & acute bacterial therapy',
       'Post-operative edema, swelling & inflammation resolution',
-      'Accelerated wound recovery & patient comfort',
+      'Peri-operative gastro-protection & patient comfort',
     ],
     conditions: ['Post-Op Infections', 'Surgical Edema', 'Skin & Soft Tissue Infections', 'Traumatic Swelling'],
-    formulations: ['Film-coated tablets', 'Enteric-coated tablets', 'Sterile injectable vials'],
-    partnerCoverage: 'Surgical wards, multi-specialty hospitals & operation theater pharmacies',
+    formulations: ['Extended-release tablets', 'Film-coated & enteric tablets', 'Sustained-release capsules'],
+    partnerCoverage: 'Surgical wards, multi-specialty hospitals & clinical practices',
   },
   {
     id: 'urology',
@@ -83,62 +84,188 @@ export const THERAPEUTIC_AREAS: TherapeuticArea[] = [
     image: '/images/division-urology.jpg',
     shortDesc: 'Targeted extended-release antimicrobials and urinary tract care formulations.',
     overview:
-      'Urinary tract infections and lower urinary tract symptoms demand high tissue-penetrating, evidence-backed formulations. Glint Pharmaceuticals ensures uninterrupted supply of extended-release oral penem therapy and specialized urological medicines trusted by clinicians.',
+      'Urinary tract infections and lower urinary tract conditions demand high tissue-penetrating, evidence-backed formulations. Glint Pharmaceuticals provides focused access to extended-release oral penem therapy, cephalosporin combinations, anti-edema enzymes, and gastro-protection.',
     clinicalFocus: [
       'Complicated & recurrent urinary tract infections (UTIs)',
       'Resistant gram-positive & gram-negative bacterial coverage',
-      'Patient-convenient extended-release once/twice-daily dosing',
+      'Adjunct recovery & gastro-protection during antimicrobial courses',
     ],
     conditions: ['Acute & Recurrent UTI', 'Prostatitis', 'Pyelonephritis', 'Resistant Bacterial Infections'],
-    formulations: ['Extended-release tablets', 'Modified-release capsules', 'Oral solutions'],
-    partnerCoverage: 'Urology clinics, tertiary care hospitals & specialty dispensaries',
+    formulations: ['Extended-release tablets', 'Film-coated & enteric tablets', 'Sustained-release capsules'],
+    partnerCoverage: 'Urology clinics, tertiary care hospitals & specialty pharmacies',
   },
   {
     id: 'nephrology',
     name: 'Nephrology',
     image: '/images/division-nephrology.jpg',
-    shortDesc: 'Renal-calibrated nutrition, phosphate balance, and chronic kidney care formulations.',
+    shortDesc: 'Renal-conscious antimicrobials, anti-edema therapy, and gastro-protective formulations.',
     overview:
-      'Chronic kidney disease requires consistent, traceable, renal-safe therapies. Glint Pharmaceuticals is actively expanding its Nephrology division in partnership with certified WHO-GMP & ISO 9001:2015 manufacturers to serve dialysis units and nephrology specialists.',
+      'Glint Pharmaceuticals supports nephrology specialists with reliable, quality-verified formulations covering urinary and systemic infection management, inflammation recovery, and acid-peptic gastro-protection.',
     clinicalFocus: [
-      'Chronic kidney disease (CKD) nutritional preservation',
-      'Hyperphosphatemia & renal bone-mineral balance',
-      'Dialysis-adjacent metabolic & hematinic support',
+      'Urinary & systemic infection management support',
+      'Tissue swelling & inflammatory recovery therapy',
+      'Gastro-protective care for long-term regimens',
     ],
-    conditions: ['Chronic Kidney Disease', 'Hyperphosphatemia', 'Renal Mineral Disorders', 'Dialysis Support'],
-    formulations: ['Film-coated tablets', 'Soft gelatin capsules', 'Sterile injectable vials'],
-    partnerCoverage: 'Nephrology institutes, dialysis centers & hospital pharmacies',
+    conditions: ['Urinary Tract Infections', 'Systemic Bacterial Care', 'Post-Procedure Swelling', 'Acid-Peptic Care'],
+    formulations: ['Extended-release tablets', 'Film-coated & enteric tablets', 'Sustained-release capsules'],
+    partnerCoverage: 'Nephrology clinics, dialysis centers & hospital pharmacies',
   },
   {
     id: 'general-medicine',
     name: 'General Medicine',
     image: '/images/division-general-medicine.jpg',
-    shortDesc: 'Essential primary-care medicines covering acid-peptic relief and daily wellness.',
+    shortDesc: 'Essential primary-care medicines covering infection, pain relief, and acid-peptic care.',
     overview:
-      'Our General Medicine division anchors everyday clinical practice with dependable enteric-coated proton pump inhibitors, prokinetic combinations, and core therapeutics that improve patient adherence and day-to-day symptom control.',
+      'Our General Medicine division anchors everyday clinical practice with dependable formulations spanning proteolytic enzyme therapy, topical and oral pain relief, broad-spectrum antimicrobials, and enteric-coated proton pump inhibitors.',
     clinicalFocus: [
       'GERD, hyperacidity & functional dyspepsia management',
-      'Co-prescription gastro-protection for NSAID & antibiotic therapy',
-      'Consistent availability across primary care clinics',
+      'Acute community bacterial infection care',
+      'Everyday musculoskeletal pain & inflammation relief',
     ],
-    conditions: ['GERD & Acid Reflux', 'Peptic Ulcer Disease', 'Dyspepsia & Bloating', 'Gastritis'],
-    formulations: ['Sustained-release capsules', 'Tablets & caplets', 'Oral suspensions'],
-    partnerCoverage: 'Primary care physicians, community clinics & retail pharmacy networks',
+    conditions: ['GERD & Acid Reflux', 'Bacterial Infections', 'Joint & Muscle Pain', 'Dyspepsia & Gastritis'],
+    formulations: ['Sustained-release capsules', 'Film-coated & extended-release tablets', 'Topical analgesic gels'],
+    partnerCoverage: 'Primary care physicians, community clinics & retail pharmacies',
   },
 ];
 
+/**
+ * Exact division-wise product ordering per client specification:
+ * - Orthopedic & General Medicine: ENZOLIGHT, DICLOLIGHT, RACELIGHT, GLINCEF CV 500, ESOLIGHT D 40, FAROLIGHT ER
+ * - General Surgery: FAROLIGHT ER, GLINCEF CV 500, ENZOLIGHT, ESOLIGHT D 40
+ * - Urology & Nephrology: FAROLIGHT ER, GLINCEF CV 500, ENZOLIGHT, ESOLIGHT D 40
+ */
+export const DIVISION_PRODUCT_ORDER: Record<TherapeuticAreaId, string[]> = {
+  orthopedic: [
+    'enzolight',
+    'diclolight',
+    'racelight',
+    'glincef-cv-500',
+    'esolight-d-40',
+    'farolight-er',
+  ],
+  'general-medicine': [
+    'enzolight',
+    'diclolight',
+    'racelight',
+    'glincef-cv-500',
+    'esolight-d-40',
+    'farolight-er',
+  ],
+  'general-surgery': [
+    'farolight-er',
+    'glincef-cv-500',
+    'enzolight',
+    'esolight-d-40',
+  ],
+  urology: [
+    'farolight-er',
+    'glincef-cv-500',
+    'enzolight',
+    'esolight-d-40',
+  ],
+  nephrology: [
+    'farolight-er',
+    'glincef-cv-500',
+    'enzolight',
+    'esolight-d-40',
+  ],
+};
+
 export const PRODUCTS: ProductItem[] = [
+  {
+    id: 'enzolight',
+    name: 'ENZOLIGHT',
+    genericName: 'Trypsin-Chymotrypsin Tablets',
+    areaId: 'orthopedic',
+    areaName: 'Orthopedic',
+    areaIds: ['orthopedic', 'general-medicine', 'general-surgery', 'urology', 'nephrology'],
+    dosageForm: 'Tablets',
+    strength: '1,00,000 Armour Units (Approx. 6:1)',
+    packSize: '10 x 10 Tablets',
+    description:
+      'Enteric-coated oral proteolytic enzyme tablet (1,00,000 Armour Units, Trypsin & Chymotrypsin ~6:1) supporting faster resolution of edema, inflammation, bruising, and post-surgical recovery.',
+    indications: [
+      'Post-operative edema, swelling & incision discomfort',
+      'Traumatic soft-tissue inflammation & sprains',
+      'Orthopedic, surgical, dental & ENT recovery protocols',
+    ],
+    keyBenefits: [
+      'Purified enzyme concentrate with ~6:1 Trypsin-Chymotrypsin ratio',
+      'Well-tolerated adjunct alongside antibiotics & analgesics',
+      'Helps support faster resolution of localized swelling',
+    ],
+    prescriptionStatus: 'Rx · Schedule H Prescription Drug',
+    storageCondition:
+      'Store in a dry & dark place below 25°C. Keep medicine out of reach of children.',
+    image: '/images/med-enzolight.jpg',
+    featured: true,
+  },
+  {
+    id: 'diclolight',
+    name: 'DICLOLIGHT',
+    genericName: 'Diclofenac Diethylamine, Linseed Oil, Methyl Salicylate, Menthol & Capsaicin Gel',
+    areaId: 'orthopedic',
+    areaName: 'Orthopedic',
+    areaIds: ['orthopedic', 'general-medicine'],
+    dosageForm: 'Gel / Topical',
+    strength: '30 gm',
+    packSize: '30 gm Tube',
+    description:
+      'Fast-absorbing multi-action topical analgesic gel combining anti-inflammatory, counter-irritant, and warming soothing actives for rapid relief from neck, shoulder, lower back, sprain, and joint pain.',
+    indications: [
+      'Lower back pain, neck stiffness & shoulder soreness',
+      'Sports sprains, muscular strains & tendonitis',
+      'Localized osteoarthritis & joint discomfort',
+    ],
+    keyBenefits: [
+      'Five-active synergistic formula targets pain & stiffness locally',
+      'Non-greasy, quick-absorbing gel base with cooling-warming action',
+      'Minimal systemic exposure compared to oral NSAIDs',
+    ],
+    prescriptionStatus: 'Topical · For External Use Only',
+    storageCondition: 'Store in a cool, dry place below 25°C. For external use only.',
+    image: '/images/med-diclolight.jpg',
+    featured: true,
+  },
+  {
+    id: 'racelight',
+    name: 'RACELIGHT',
+    genericName: 'Aceclofenac (ER) & Rabeprazole Sodium (EC) Capsules',
+    areaId: 'orthopedic',
+    areaName: 'Orthopedic',
+    areaIds: ['orthopedic', 'general-medicine'],
+    dosageForm: 'Capsules',
+    strength: '200 mg ER / 20 mg EC',
+    packSize: '10 x 10 Capsules',
+    description:
+      'Once-daily extended-release anti-inflammatory analgesic (Aceclofenac IP 200 mg ER pellets) paired with enteric-coated Rabeprazole Sodium IP 20 mg for sustained musculoskeletal relief with gastro-protection.',
+    indications: [
+      'Osteoarthritis, rheumatoid arthritis & ankylosing spondylitis',
+      'Acute low back pain & cervical spondylosis',
+      'Prolonged NSAID therapy requiring GI mucosal protection',
+    ],
+    keyBenefits: [
+      'Extended-release aceclofenac 200 mg delivers consistent pain relief',
+      'Enteric-coated rabeprazole 20 mg protects gastric mucosa',
+      'Swallow-whole capsule supports simple daily adherence',
+    ],
+    prescriptionStatus: 'Rx · Schedule H Prescription Drug',
+    storageCondition:
+      'Store below 25°C, protect from light & moisture. Capsule should be swallowed whole; do not chew or crush.',
+    image: '/images/med-racelight.jpg',
+  },
   {
     id: 'glincef-cv-500',
     name: 'GLINCEF CV 500',
     genericName: 'Cefuroxime Axetil & Potassium Clavulanate Tablets IP',
     areaId: 'general-surgery',
     areaName: 'General Surgery',
+    areaIds: ['orthopedic', 'general-medicine', 'general-surgery', 'urology', 'nephrology'],
     dosageForm: 'Tablets',
     strength: '500 mg / 125 mg',
     packSize: '1 x 10 Tablets',
     description:
-      'Broad-spectrum film-coated cephalosporin and beta-lactamase inhibitor tablet indicated for respiratory, urinary, skin, soft-tissue, and post-surgical bacterial infections.',
+      'Broad-spectrum film-coated cephalosporin (Cefuroxime 500 mg) and beta-lactamase inhibitor (Clavulanic Acid 125 mg) tablet indicated for respiratory, urinary, skin, soft-tissue, and post-surgical bacterial infections.',
     indications: [
       'Surgical site & post-operative bacterial infections',
       'Upper & lower respiratory tract infections',
@@ -156,11 +283,39 @@ export const PRODUCTS: ProductItem[] = [
     featured: true,
   },
   {
+    id: 'esolight-d-40',
+    name: 'ESOLIGHT D 40',
+    genericName: 'Enteric Coated Esomeprazole And Domperidone SR Capsules',
+    areaId: 'general-medicine',
+    areaName: 'General Medicine',
+    areaIds: ['orthopedic', 'general-medicine', 'general-surgery', 'urology', 'nephrology'],
+    dosageForm: 'Capsules',
+    strength: '40 mg EC / 30 mg SR',
+    packSize: '10 x 10 Capsules',
+    description:
+      'Sustained-release acid-suppressing proton pump inhibitor (Esomeprazole 40 mg EC pellets) combined with prokinetic Domperidone IP 30 mg (SR pellets) for effective relief from GERD, hyperacidity, nausea, and dyspepsia.',
+    indications: [
+      'Gastroesophageal reflux disease (GERD) & acid reflux',
+      'Heartburn, nausea, bloating & delayed gastric emptying',
+      'Co-prescription gastro-protection with NSAIDs or antibiotics',
+    ],
+    keyBenefits: [
+      'Dual-action acid suppression and prokinetic motility support',
+      'Enteric-coated & sustained-release pellets for reliable day-long relief',
+      'Moisture-barrier Alu-Alu blister preserves stability',
+    ],
+    prescriptionStatus: 'Rx · Schedule H Prescription Drug',
+    storageCondition:
+      'Store in a cool, dry & dark place below 25°C. Protect from direct sunlight, heat & moisture. Swallow whole; do not open, chew or crush.',
+    image: '/images/med-esolight-d40.jpg',
+  },
+  {
     id: 'farolight-er',
     name: 'FAROLIGHT ER',
     genericName: 'Faropenem Sodium (ER) Tablets 300 mg',
     areaId: 'urology',
     areaName: 'Urology',
+    areaIds: ['orthopedic', 'general-medicine', 'general-surgery', 'urology', 'nephrology'],
     dosageForm: 'Tablets',
     strength: '300 mg ER',
     packSize: '1 x 10 Tablets',
@@ -169,7 +324,7 @@ export const PRODUCTS: ProductItem[] = [
     indications: [
       'Urinary tract infections & bacterial prostatitis',
       'Community-acquired respiratory & ENT infections',
-      'Resistant skin & gynecological bacterial infections',
+      'Resistant skin & post-surgical bacterial infections',
     ],
     keyBenefits: [
       'Extended-release matrix maintains steady therapeutic plasma levels',
@@ -180,111 +335,15 @@ export const PRODUCTS: ProductItem[] = [
     storageCondition:
       'Store in a cool & dry place below 25°C. Protect from direct light & moisture. Tablet should be swallowed whole; do not chew or crush.',
     image: '/images/med-farolight-er.jpg',
-    featured: true,
-  },
-  {
-    id: 'diclolight',
-    name: 'DICLOLIGHT',
-    genericName: 'Diclofenac Diethylamine, Linseed Oil, Methyl Salicylate, Menthol & Capsaicin Gel',
-    areaId: 'orthopedic',
-    areaName: 'Orthopedic',
-    dosageForm: 'Gel / Topical',
-    strength: '30 gm',
-    packSize: '30 gm Tube',
-    description:
-      'Fast-absorbing multi-action topical analgesic gel combining anti-inflammatory, counter-irritant, and warming soothing actives for rapid relief from neck, shoulder, lower back, sprain, and joint pain.',
-    indications: [
-      'Lower back pain, neck stiffness & shoulder soreness',
-      'Sports sprains, muscular strains & tendonitis',
-      'Localized osteoarthritis & joint discomfort',
-    ],
-    keyBenefits: [
-      'Five-active synergistic formula targets pain & stiffness locally',
-      'Non-greasy, quick-absorbing gel base with pleasant cooling-warming action',
-      'Minimal systemic exposure compared to oral NSAIDs',
-    ],
-    prescriptionStatus: 'Topical · For External Use Only',
-    storageCondition: 'Store in a cool, dry place below 25°C. For external use only.',
-    image: '/images/med-diclolight.jpg',
-    featured: true,
-  },
-  {
-    id: 'enzolight',
-    name: 'ENZOLIGHT',
-    genericName: 'Trypsin-Chymotrypsin Tablets',
-    areaId: 'general-surgery',
-    areaName: 'General Surgery',
-    dosageForm: 'Tablets',
-    strength: 'As per approved pack label',
-    packSize: '10 x 10 Tablets',
-    description:
-      'Oral proteolytic enzyme tablet supporting faster resolution of post-surgical edema, inflammation, bruising, and soft-tissue trauma recovery.',
-    indications: [
-      'Post-operative edema, swelling & incision discomfort',
-      'Traumatic soft-tissue inflammation & sprains',
-      'Dental, ENT & orthopedic recovery protocols',
-    ],
-    keyBenefits: [
-      'Promotes micro-circulation and clears inflammatory exudates',
-      'Well-tolerated adjunct alongside antibiotics & analgesics',
-      'Helps shorten recovery time after surgical procedures',
-    ],
-    prescriptionStatus: 'Rx · Prescription Formulation',
-    storageCondition:
-      'Store below 25°C in a cool, dry place protected from light and moisture.',
-    image: '/images/med-enzolight.jpg',
-  },
-  {
-    id: 'racelight',
-    name: 'RACELIGHT',
-    genericName: 'Aceclofenac (ER) & Rabeprazole Sodium (EC) Capsules',
-    areaId: 'orthopedic',
-    areaName: 'Orthopedic',
-    dosageForm: 'Capsules',
-    strength: 'As per approved pack label',
-    packSize: '10 x 10 Capsules',
-    description:
-      'Once-daily extended-release anti-inflammatory analgesic paired with enteric-coated rabeprazole for sustained musculoskeletal pain relief with built-in gastro-protection.',
-    indications: [
-      'Osteoarthritis, rheumatoid arthritis & ankylosing spondylitis',
-      'Acute low back pain & cervical spondylosis',
-      'Patients requiring prolonged NSAID therapy with GI protection',
-    ],
-    keyBenefits: [
-      'Extended-release aceclofenac delivers consistent 24-hour pain relief',
-      'Enteric-coated rabeprazole shields gastric mucosa from acidity',
-      'Improves daily adherence with a single combined capsule',
-    ],
-    prescriptionStatus: 'Rx · Prescription Formulation',
-    storageCondition: 'Store below 25°C in a dry place, protected from moisture.',
-    image: '/images/med-racelight.jpg',
-  },
-  {
-    id: 'esolight-d-40',
-    name: 'ESOLIGHT D 40',
-    genericName: 'Enteric Coated Esomeprazole And Domperidone SR Capsules',
-    areaId: 'general-medicine',
-    areaName: 'General Medicine',
-    dosageForm: 'Capsules',
-    strength: '40 mg SR',
-    packSize: '10 x 10 Capsules',
-    description:
-      'Sustained-release acid-suppressing proton pump inhibitor combined with prokinetic domperidone for effective relief from GERD, hyperacidity, nausea, and functional dyspepsia.',
-    indications: [
-      'Gastroesophageal reflux disease (GERD) & acid reflux',
-      'Heartburn, nausea, bloating & delayed gastric emptying',
-      'Co-prescription gastro-protection with NSAIDs or antibiotics',
-    ],
-    keyBenefits: [
-      'Dual-action acid suppression and prokinetic motility support',
-      'Enteric-coated pellets protect esomeprazole for reliable absorption',
-      'Sustained-release profile helps maintain day-long comfort',
-    ],
-    prescriptionStatus: 'Rx · Prescription Formulation',
-    storageCondition: 'Store below 25°C in a cool, dry place away from direct sunlight.',
-    image: '/images/med-esolight-d40.jpg',
   },
 ];
+
+export const getProductsForArea = (areaId: TherapeuticAreaId): ProductItem[] => {
+  const order = DIVISION_PRODUCT_ORDER[areaId] ?? [];
+  return order
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is ProductItem => Boolean(p));
+};
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
@@ -293,7 +352,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     period: 'Foundation',
     title: 'Built on Trust & Quality',
     summary:
-      'Glint Pharmaceuticals was established in Hyderabad with a singular focus: bridging certified pharmaceutical manufacturers and healthcare providers with transparent, dependable distribution.',
+      'Glint Pharmaceuticals was established in Hyderabad with a singular focus: bringing quality-assured pharmaceutical formulations to healthcare professionals through transparent, ethical marketing.',
     metric: 'WHO-GMP Certified Partners',
   },
   {
@@ -309,10 +368,10 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     id: 'network-expansion',
     stage: 'Network Expansion',
     period: 'Growth Phase II',
-    title: 'Regional Supply Resilience',
+    title: 'Regional Market Reach',
     summary:
-      'Strengthened GDP-aligned handling, batch traceability, and timely order fulfillment serving hospitals, clinics, and retail pharmacies.',
-    metric: 'Hyderabad Distribution Hub',
+      'Strengthened quality handling, batch traceability, and responsive medical support serving hospitals, clinics, and retail pharmacies.',
+    metric: 'Hyderabad Head Office',
   },
   {
     id: 'continued-growth',
@@ -320,7 +379,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     period: 'Present & Future',
     title: 'Advancing Accessible Healthcare',
     summary:
-      'Continuously onboarding specialized formulations and forging long-term manufacturing alliances to deliver quality medicines where patients need them most.',
+      'Continuously onboarding specialized formulations to make quality medicines reliably accessible where patients need them most.',
     metric: 'Expanding Regional Network',
   },
 ];

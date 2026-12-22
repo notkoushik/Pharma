@@ -138,7 +138,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onComplete }) => {
         </div>
 
         <p className="gp-tagline-reveal mt-6 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.16em] text-[#4A5D52]/80 text-center">
-          Pharmaceutical Marketing &amp; Distribution
+          Pharmaceutical Marketing
         </p>
       </div>
     </div>,

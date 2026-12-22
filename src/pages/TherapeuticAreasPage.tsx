@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, PackageCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TherapeuticAreaIcon } from '../components/Icons';
-import { PRODUCTS, THERAPEUTIC_AREAS, type TherapeuticAreaId } from '../data/pharmaData';
+import { THERAPEUTIC_AREAS, getProductsForArea, type TherapeuticAreaId } from '../data/pharmaData';
 
 export const TherapeuticAreasPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -27,7 +27,7 @@ export const TherapeuticAreasPage: React.FC = () => {
 
   const activeArea =
     THERAPEUTIC_AREAS.find((a) => a.id === selectedId) ?? THERAPEUTIC_AREAS[0];
-  const areaProducts = PRODUCTS.filter((p) => p.areaId === activeArea.id);
+  const areaProducts = getProductsForArea(activeArea.id);
 
   return (
     <div className="w-full">
@@ -174,7 +174,7 @@ export const TherapeuticAreasPage: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#EDF2EA] text-[13px] sm:text-[13.5px] text-[#5A6B60]">
-                <span className="font-semibold text-[#0E3A23]">Distribution Coverage: </span>
+                <span className="font-semibold text-[#0E3A23]">Healthcare Reach: </span>
                 {activeArea.partnerCoverage}
               </div>
             </div>

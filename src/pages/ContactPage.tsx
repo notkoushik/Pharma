@@ -24,7 +24,7 @@ export const ContactPage: React.FC = () => {
     ? `Product Inquiry: ${productParam}`
     : areaParam
       ? `Therapeutic Area: ${THERAPEUTIC_AREAS.find((a) => a.id === areaParam)?.name ?? areaParam}`
-      : 'Distribution & Supply Inquiry';
+      : 'Product & Supply Inquiry';
 
   const [form, setForm] = useState<FormState>({
     fullName: '',
@@ -34,7 +34,7 @@ export const ContactPage: React.FC = () => {
     phone: '',
     interest: defaultInterest,
     message: productParam
-      ? `We would like distribution and trade information for ${productParam}.`
+      ? `We would like product and availability information for ${productParam}.`
       : '',
   });
 
@@ -67,8 +67,8 @@ export const ContactPage: React.FC = () => {
               Contact Us
             </h1>
             <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-              Connect with our pharmaceutical marketing, regional distribution, and medical supply
-              teams for product inquiries and institutional coordination.
+              Connect with our pharmaceutical marketing and medical product teams for inquiries
+              and institutional coordination.
             </p>
           </div>
         </div>
@@ -130,7 +130,7 @@ export const ContactPage: React.FC = () => {
                           organizationType: 'Hospital / Clinic',
                           email: '',
                           phone: '',
-                          interest: 'Distribution & Supply Inquiry',
+                          interest: 'Product & Supply Inquiry',
                           message: '',
                         });
                       }}
@@ -236,9 +236,8 @@ export const ContactPage: React.FC = () => {
                       >
                         <option>Hospital / Clinic</option>
                         <option>Pharmacy / Retail Chain</option>
-                        <option>Pharmaceutical Manufacturer</option>
-                        <option>Regional Stockist / Distributor</option>
                         <option>Healthcare Professional</option>
+                        <option>Medical Institution</option>
                       </select>
                     </div>
 
@@ -265,7 +264,7 @@ export const ContactPage: React.FC = () => {
                       rows={4}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Tell us about your territory, therapeutic portfolio interests, or distribution needs..."
+                      placeholder="Tell us about your therapeutic portfolio interests or product inquiry..."
                       className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                     />
                   </div>
@@ -352,7 +351,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="pt-3 border-t border-white/15">
                   <a
-                    href={getWhatsAppUrl('Hello Glint Pharmaceuticals, I would like to connect regarding your products and distribution.')}
+                    href={getWhatsAppUrl('Hello Glint Pharmaceuticals, I would like to inquire about your products.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#1EBE5D] transition-colors"
@@ -374,8 +373,8 @@ export const ContactPage: React.FC = () => {
                     Quality &amp; Pharmacovigilance
                   </h3>
                   <p className="mt-1.5 text-[13.5px] text-[#4A5D52] leading-relaxed">
-                    Every distributed batch is accompanied by a Certificate of Analysis (CoA) and
-                    handled in strict adherence to Good Distribution Practices (GDP).
+                    Every batch is accompanied by quality documentation and handled under strict
+                    temperature-controlled storage standards below 25°C.
                   </p>
                 </div>
               </div>

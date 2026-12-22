@@ -28,9 +28,9 @@ const HOME_SHOWCASE_SLIDES = [
   },
   {
     src: '/images/about-coldchain-hub.jpg',
-    alt: 'GDP-compliant pharmaceutical cold-chain distribution warehouse',
-    eyebrow: 'Distribution Network',
-    title: 'Temperature-Controlled Logistics',
+    alt: 'Temperature-controlled pharmaceutical storage facility',
+    eyebrow: 'Quality Storage',
+    title: 'Temperature-Controlled Handling',
   },
   {
     src: '/images/about-quality-capsules.jpg',
@@ -54,9 +54,9 @@ const PHARMA_STANDARDS = [
     Icon: ShieldCheck,
   },
   {
-    title: 'GDP Cold-Chain Handling',
+    title: 'Temperature-Safe Handling',
     description:
-      'Temperature-monitored storage and transit aligned with Good Distribution Practices to preserve product potency.',
+      'Temperature-monitored storage below 25°C aligned with quality standards to preserve product potency.',
     Icon: ThermometerSnowflake,
   },
   {
@@ -79,17 +79,17 @@ const CAPABILITIES = [
   {
     number: '01',
     title: 'Pharmaceutical Marketing',
-    description: 'Strategic product positioning and market development.',
+    description: 'Strategic product positioning and ethical market development.',
   },
   {
     number: '02',
-    title: 'Distribution & Supply',
-    description: 'Reliable and efficient distribution across key markets.',
+    title: 'Quality-First Portfolio',
+    description: 'WHO-GMP certified formulations across five specialized divisions.',
   },
   {
     number: '03',
     title: 'Healthcare Partnerships',
-    description: 'Collaborating with manufacturers and healthcare providers for wider reach.',
+    description: 'Collaborating with doctors, clinics, and hospitals for better care.',
   },
 ];
 
@@ -187,7 +187,7 @@ export const HomePage: React.FC = () => {
                 className={`inline-flex items-center gap-2.5 mb-3 sm:mb-4 ${heroMotion}`}
               >
                 <span className="text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] sm:tracking-[0.12em] text-[#4E7D2A]">
-                  Pharmaceutical Marketing &amp; Distribution
+                  Pharmaceutical Marketing
                 </span>
                 <span className="w-6 sm:w-8 h-[1.5px] bg-[#4E7D2A]/60 shrink-0" aria-hidden="true" />
               </div>
@@ -204,8 +204,8 @@ export const HomePage: React.FC = () => {
                 style={{ transitionDelay: '220ms' }}
                 className={`mt-4 sm:mt-5 text-[14.5px] sm:text-[17px] text-[#4A5D52] leading-relaxed max-w-[540px] ${heroMotion}`}
               >
-                A pharmaceutical marketing and distribution company dedicated to connecting quality
-                medicines from trusted manufacturers to healthcare providers.
+                A pharmaceutical marketing company dedicated to connecting quality medicines to
+                healthcare.
               </p>
 
               <div
@@ -288,7 +288,7 @@ export const HomePage: React.FC = () => {
               <p className="text-[15px] sm:text-[17px] lg:text-[18.5px] font-medium text-[#0E3A23] leading-snug tracking-[-0.01em]">
                 Welcome to one of the{' '}
                 <span className="font-semibold text-[#4E7D2A]">
-                  fastest growing marketing &amp; distribution companies
+                  fastest growing marketing companies
                 </span>{' '}
                 in the pharmaceutical industry.
               </p>
@@ -409,9 +409,8 @@ export const HomePage: React.FC = () => {
                 A trusted partner in pharmaceutical growth
               </h2>
               <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[16px] text-[#4A5D52] leading-relaxed max-w-2xl">
-                Glint Pharmaceuticals is a pharmaceutical marketing and distribution company focused on
-                improving access to quality medicines through trusted industry partnerships and an
-                efficient supply network.
+                Glint Pharmaceuticals is a pharmaceutical marketing company focused on improving
+                access to quality medicines through trusted healthcare partnerships.
               </p>
               <Link
                 to="/about"
@@ -439,7 +438,7 @@ export const HomePage: React.FC = () => {
               </h2>
               <div className="mt-2.5 sm:mt-3 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
               <p className="mt-2.5 sm:mt-3 text-[13.5px] text-[#5A6B60] leading-relaxed">
-                Creating value through a strong distribution network and strategic partnerships.
+                Creating value through quality-assured formulations and strategic healthcare partnerships.
               </p>
             </Reveal>
 
@@ -586,7 +585,7 @@ export const HomePage: React.FC = () => {
               Pharma Standards &amp; Compliance
             </p>
             <h2 className="text-[24px] sm:text-[32px] font-bold text-[#0E3A23] leading-tight tracking-tight">
-              Quality &amp; Distribution Excellence
+              Quality &amp; Safety Excellence
             </h2>
             <div className="mt-2.5 w-10 h-[2.5px] bg-[#4E7D2A] rounded-full" />
           </Reveal>

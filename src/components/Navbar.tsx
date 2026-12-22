@@ -213,7 +213,7 @@ export const Navbar: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <p className="text-center text-[11.5px] text-[#5A6B60]">
-              Pharmaceutical Marketing &amp; Distribution
+              Pharmaceutical Marketing
             </p>
           </div>
         </nav>
