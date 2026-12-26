@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, CheckCircle2, PackageCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, PackageCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TherapeuticAreaIcon } from '../components/Icons';
 import { THERAPEUTIC_AREAS, getProductsForArea, type TherapeuticAreaId } from '../data/pharmaData';
@@ -236,12 +236,6 @@ export const TherapeuticAreasPage: React.FC = () => {
                           </span>
                         </div>
                         <p className="mt-1.5 text-[11.5px] text-[#5A6B60]">Pack: {product.packSize}</p>
-                        {product.safetyAlert && (
-                          <p className="mt-1 flex items-start gap-1.5 text-[11.5px] font-semibold text-red-800">
-                            <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>Caution: {product.safetyAlert}</span>
-                          </p>
-                        )}
                       </div>
                     </Link>
                   ))

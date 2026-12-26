@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PRODUCTS, type ProductItem } from '../../data/pharmaData';
 import { RibbonRise, RibbonRun, ribbonColours } from '../CartonRibbon';
 
@@ -141,12 +141,6 @@ const ProductSummary: React.FC<{ product: ProductItem; active: boolean }> = ({
       {product.strength ? `${product.strength}, ${product.packSize}` : product.packSize}
     </p>
     <p className="mt-1 text-small text-ink-soft">{product.prescriptionStatus}</p>
-    {product.safetyAlert && (
-      <p className="mt-1 flex items-start gap-1.5 text-small font-semibold text-red-800">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-        Caution: {product.safetyAlert}
-      </p>
-    )}
     <Link
       to={`/products/${product.id}`}
       className="group mt-2 inline-flex min-h-8 items-center gap-1.5 text-small font-semibold text-primary underline decoration-line decoration-2 underline-offset-4 hover:decoration-secondary"

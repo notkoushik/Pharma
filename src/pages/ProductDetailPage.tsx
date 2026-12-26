@@ -133,11 +133,14 @@ export const ProductDetailPage: React.FC = () => {
             {product.safetyAlert && (
               <div
                 role="note"
-                className="mt-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 text-red-900"
+                className="mt-4 inline-flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/45 px-3.5 py-2 text-[#635026]"
               >
-                <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="text-[14.5px] leading-relaxed">
-                  <strong className="font-bold">Caution:</strong> {product.safetyAlert}
+                <AlertTriangle
+                  className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-700/80"
+                  aria-hidden="true"
+                />
+                <p className="text-[12.5px] leading-snug">
+                  <strong className="font-semibold">Caution:</strong> {product.safetyAlert}
                 </p>
               </div>
             )}
@@ -224,14 +227,14 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Cautions */}
-            <div className="mt-8 rounded-2xl border border-red-200 bg-white p-5">
-              <h2 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-red-800">
-                <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+            <div className="mt-8 rounded-2xl border border-amber-200/75 bg-amber-50/25 p-4 sm:p-5">
+              <h2 className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#6B5628]">
+                <AlertTriangle className="w-3.5 h-3.5 text-amber-700/80" aria-hidden="true" />
                 Cautions
               </h2>
-              <ul className="mt-3 list-disc pl-5 space-y-2 text-[13.5px] text-[#3D5245] leading-relaxed">
+              <ul className="mt-2.5 list-disc pl-5 space-y-1.5 text-[13px] text-[#3D5245] leading-relaxed">
                 {product.safetyAlert && (
-                  <li className="font-semibold text-red-900">{product.safetyAlert}</li>
+                  <li className="font-medium text-[#635026]">{product.safetyAlert}</li>
                 )}
                 {product.cautions.map((item) => (
                   <li key={item}>{item}</li>

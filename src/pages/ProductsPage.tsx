@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Reveal } from '../components/Reveal';
 import {
@@ -183,12 +183,6 @@ export const ProductsPage: React.FC = () => {
                       <p className="mt-3 text-[12px] font-medium text-[#5A6B60]">
                         {product.prescriptionStatus}
                       </p>
-                      {product.safetyAlert && (
-                        <p className="mt-1.5 flex items-start gap-1.5 text-[12px] font-semibold text-red-800">
-                          <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                          <span>Caution: {product.safetyAlert}</span>
-                        </p>
-                      )}
                     </div>
 
                     <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#EDF2EA] flex items-center justify-between gap-3">

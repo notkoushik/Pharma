@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PRODUCTS, THERAPEUTIC_AREAS, getProductsForArea } from '../data/pharmaData';
 import { RibbonRise, RibbonRun, ribbonColours } from '../components/CartonRibbon';
 import { HeroIntro, getHasPlayedHeroIntro } from '../components/HeroIntro';
@@ -112,12 +112,6 @@ export const HomePage: React.FC = () => {
                         : product.packSize}
                     </p>
                     <p className="mt-0.5 text-small text-ink-soft">{product.prescriptionStatus}</p>
-                    {product.safetyAlert && (
-                      <p className="mt-1.5 flex items-start gap-1.5 text-small font-semibold text-red-800">
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                        Caution: {product.safetyAlert}
-                      </p>
-                    )}
                   </div>
                 </Link>
               </li>
