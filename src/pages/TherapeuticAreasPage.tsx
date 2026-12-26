@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, PackageCheck } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, PackageCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TherapeuticAreaIcon } from '../components/Icons';
 import { THERAPEUTIC_AREAS, getProductsForArea, type TherapeuticAreaId } from '../data/pharmaData';
@@ -202,7 +202,7 @@ export const TherapeuticAreasPage: React.FC = () => {
                       Portfolio Expanding
                     </p>
                     <p className="mt-1.5 text-[13px] text-[#4A5D52] leading-relaxed">
-                      Upcoming WHO-GMP certified {activeArea.name} formulations are currently in
+                      Upcoming {activeArea.name} formulations are currently in
                       pipeline. Contact our desk for upcoming launches and institutional inquiries.
                     </p>
                   </div>
@@ -236,6 +236,12 @@ export const TherapeuticAreasPage: React.FC = () => {
                           </span>
                         </div>
                         <p className="mt-1.5 text-[11.5px] text-[#5A6B60]">Pack: {product.packSize}</p>
+                        {product.safetyAlert && (
+                          <p className="mt-1 flex items-start gap-1.5 text-[11.5px] font-semibold text-red-800">
+                            <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Caution: {product.safetyAlert}</span>
+                          </p>
+                        )}
                       </div>
                     </Link>
                   ))

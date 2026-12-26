@@ -7,7 +7,27 @@ const OUTER_G_PATH =
 const INNER_P_PATH =
   'M 18.959 15.094 C 22.589 15.094, 25.532 18.037, 25.532 21.666 C 25.532 25.296, 22.589 28.238, 18.959 28.238 C 17.315 28.238, 15.812 27.635, 14.659 26.637 L 14.659 35.892 L 12.415 35.892 L 12.415 22.261 C 12.397 22.065, 12.387 21.867, 12.387 21.666 C 12.387 18.037, 15.330 15.094, 18.959 15.094 Z M 18.959 17.366 C 21.334 17.366, 23.260 19.292, 23.260 21.666 C 23.260 24.041, 21.334 25.966, 18.959 25.966 C 16.585 25.966, 14.659 24.041, 14.659 21.666 C 14.659 19.292, 16.585 17.366, 18.959 17.366 Z';
 
-let hasPlayedHeroIntro = false;
+const INTRO_SEEN_KEY = 'glint-intro-seen';
+
+const readIntroSeen = () => {
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+// Plays once per visit, so reloading or returning to the home page goes straight to the content.
+let hasPlayedHeroIntro = typeof window !== 'undefined' && readIntroSeen();
+
+const markIntroPlayed = () => {
+  hasPlayedHeroIntro = true;
+  try {
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+  } catch {
+    // Storage can be blocked; the intro then plays once per page load.
+  }
+};
 
 export const getHasPlayedHeroIntro = () => hasPlayedHeroIntro;
 
@@ -30,7 +50,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onComplete }) => {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-      hasPlayedHeroIntro = true;
+      markIntroPlayed();
       setUnmounted(true);
       onComplete();
       return;
@@ -42,7 +62,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onComplete }) => {
     }, 1900);
 
     const unmountTimer = window.setTimeout(() => {
-      hasPlayedHeroIntro = true;
+      markIntroPlayed();
       setUnmounted(true);
     }, 2500);
 
@@ -59,7 +79,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onComplete }) => {
     setExiting(true);
     onComplete();
     window.setTimeout(() => {
-      hasPlayedHeroIntro = true;
+      markIntroPlayed();
       setUnmounted(true);
     }, 450);
   };

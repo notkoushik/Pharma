@@ -24,18 +24,35 @@ const PILLARS = [
   },
 ];
 
-const SHOWCASE_SLIDES = [
+const MARKETING_PILLARS = [
   {
-    src: '/images/hq-building.jpg',
-    alt: 'Glint Pharmaceuticals corporate headquarters with GP emblem on glass facade',
-    eyebrow: 'Corporate Headquarters',
-    title: 'Built for Healthcare Excellence',
+    title: 'Scientific Brand Positioning',
+    description:
+      'Evidence-led Pharmaceutical Marketing aligned with real clinical needs and specialist prescribing protocols.',
   },
+  {
+    title: 'Specialist Engagement',
+    description:
+      'Focused detailing across Orthopedic, General Surgery, Urology, Nephrology, and General Medicine divisions.',
+  },
+  {
+    title: 'Quality-Assured Portfolio',
+    description:
+      'Formulations backed by clear clinical composition, pack standards, and safety documentation.',
+  },
+  {
+    title: 'Responsive Field Support',
+    description:
+      'Direct coordination with Hospitals, Clinics, and Pharmacies across the HealthCare Industry.',
+  },
+];
+
+const SHOWCASE_SLIDES = [
   {
     src: '/images/about-pharma-lab.jpg',
     alt: 'Pharmaceutical scientists examining sterile flasks in a bright modern laboratory',
     eyebrow: 'Quality Assurance',
-    title: 'WHO-GMP Verified Formulations',
+    title: 'Quality-Assured Formulations',
   },
   {
     src: '/images/about-coldchain-hub.jpg',
@@ -290,6 +307,29 @@ export const AboutPage: React.FC = () => {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How we work (moved here from the home page) */}
+      <section className="w-full border-b border-line px-4 sm:px-8 lg:px-14 xl:px-20 py-12 sm:py-20">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div>
+            <h2 className="max-w-[14em] text-title font-bold text-primary">
+              How We Build Trusted Brands in the HealthCare Industry
+            </h2>
+            <p className="mt-4 max-w-[30rem] text-body text-ink-soft">
+              Focused, ethical Pharmaceutical Marketing built around Quality formulations, clear
+              clinical communication, and dependable specialty coverage.
+            </p>
+          </div>
+          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            {MARKETING_PILLARS.map(({ title, description }) => (
+              <div key={title}>
+                <dt className="text-lead font-bold text-primary">{title}</dt>
+                <dd className="mt-1.5 text-body text-ink-soft">{description}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

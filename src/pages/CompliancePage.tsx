@@ -122,7 +122,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
               Quality, Compliance &amp; Pharmacovigilance
             </h1>
             <p className="mt-2.5 text-[15px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
-              Our commitment to patient safety, WHO-GMP partner sourcing, quality storage standards, and transparent adverse event reporting.
+              Our commitment to patient safety, manufacturer transparency, quality storage standards, and transparent adverse event reporting.
             </p>
           </div>
         </div>
@@ -132,8 +132,8 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ section }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
           {[
             {
-              title: 'WHO-GMP & ISO 9001:2015 Partners',
-              desc: 'All marketed formulations are sourced from certified partner facilities adhering to WHO-GMP and ISO Quality standards.',
+              title: 'Manufacturer Certification',
+              desc: 'Each product page shows the manufacturer and the certification printed on its pack, such as WHO-GMP or GMP and ISO 9001:2015.',
               Icon: ShieldCheck,
             },
             {

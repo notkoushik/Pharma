@@ -22,18 +22,9 @@ export const WhatsAppFloat: React.FC = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Glint Pharmaceuticals on WhatsApp"
-      className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] text-white p-3.5 sm:pl-4 sm:pr-5 sm:py-3 shadow-[0_10px_28px_-6px_rgba(37,211,102,0.55)] hover:bg-[#1EBE5D] hover:-translate-y-0.5 active:scale-95 transition-all"
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-13 h-13 rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_-8px_rgba(14,58,35,0.45)] hover:bg-[#1EBE5D] active:scale-95 transition-all"
     >
-      <span className="relative flex items-center justify-center">
-        <span
-          className="animate-beacon-ring absolute inline-flex h-full w-full rounded-full bg-white/60"
-          aria-hidden="true"
-        />
-        <WhatsAppIcon className="relative w-6 h-6" />
-      </span>
-      <span className="hidden sm:inline text-[13.5px] font-semibold tracking-tight">
-        WhatsApp
-      </span>
+      <WhatsAppIcon className="w-6 h-6" />
     </a>
   );
 };

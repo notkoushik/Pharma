@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Search } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Search } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Reveal } from '../components/Reveal';
 import {
@@ -155,7 +155,7 @@ export const ProductsPage: React.FC = () => {
                   to={`/products/${product.id}`}
                   className="glass-surface h-full group rounded-2xl overflow-hidden hover:border-[#4E7D2A]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="bg-white h-48 sm:h-auto sm:aspect-[4/3] relative overflow-hidden border-b border-[#EDF2EA] flex items-center justify-center p-2">
+                  <div className="bg-white h-60 sm:h-auto sm:aspect-[6/5] relative overflow-hidden border-b border-[#EDF2EA] flex items-center justify-center px-3 pb-3 pt-12">
                     <img
                       src={product.image}
                       alt={`${product.name} packaging`}
@@ -180,6 +180,15 @@ export const ProductsPage: React.FC = () => {
                       <p className="mt-2 text-[13.5px] text-[#4A5D52] leading-relaxed line-clamp-3">
                         {product.description}
                       </p>
+                      <p className="mt-3 text-[12px] font-medium text-[#5A6B60]">
+                        {product.prescriptionStatus}
+                      </p>
+                      {product.safetyAlert && (
+                        <p className="mt-1.5 flex items-start gap-1.5 text-[12px] font-semibold text-red-800">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>Caution: {product.safetyAlert}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#EDF2EA] flex items-center justify-between gap-3">

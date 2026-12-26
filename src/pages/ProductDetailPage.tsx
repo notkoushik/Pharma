@@ -1,9 +1,27 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, ShieldCheck, Thermometer } from 'lucide-react';
-import { PRODUCTS } from '../data/pharmaData';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronRight,
+  ShieldCheck,
+  Thermometer,
+} from 'lucide-react';
+import { PRODUCTS, PRODUCT_INFO_UPDATED } from '../data/pharmaData';
 import { WhatsAppIcon, getWhatsAppUrl } from '../components/WhatsAppButton';
 import { Reveal } from '../components/Reveal';
+
+/** Shown when a detail has not been confirmed from the pack yet. */
+const SEE_PACK = 'As printed on the pack';
+
+const SpecRow: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
+    <dt className="text-[#5A6B60] font-medium">{label}</dt>
+    <dd className="sm:col-span-2 text-[#0E3A23] font-medium">{children}</dd>
+  </div>
+);
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -70,14 +88,18 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[12px] text-[#4A5D52]">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3E4] px-3.5 py-1.5 font-semibold text-[#0E3A23]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#4E7D2A]" />
-                WHO-GMP Certified Quality
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6D8] bg-white px-3.5 py-1.5 font-medium text-[#3D5245]">
-                <Thermometer className="w-3.5 h-3.5 text-[#4E7D2A]" />
-                Temperature-Controlled Below 25°C
-              </span>
+              {product.manufacturer && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3E4] px-3.5 py-1.5 font-semibold text-[#0E3A23]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#4E7D2A]" />
+                  {product.manufacturer.certification} Manufacturer
+                </span>
+              )}
+              {product.storageCondition.includes('below 25°C') && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6D8] bg-white px-3.5 py-1.5 font-medium text-[#3D5245]">
+                  <Thermometer className="w-3.5 h-3.5 text-[#4E7D2A]" />
+                  Store Below 25°C
+                </span>
+              )}
             </div>
           </div>
 
@@ -108,6 +130,18 @@ export const ProductDetailPage: React.FC = () => {
               {product.description}
             </p>
 
+            {product.safetyAlert && (
+              <div
+                role="note"
+                className="mt-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 text-red-900"
+              >
+                <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-[14.5px] leading-relaxed">
+                  <strong className="font-bold">Caution:</strong> {product.safetyAlert}
+                </p>
+              </div>
+            )}
+
             {/* Primary Inquiry CTAs */}
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <Link
@@ -134,31 +168,86 @@ export const ProductDetailPage: React.FC = () => {
                 Product Specifications
               </h2>
               <dl className="glass-surface rounded-2xl divide-y divide-[#EDF2EA] overflow-hidden text-[14px]">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
-                  <dt className="text-[#5A6B60] font-medium">Brand Name</dt>
-                  <dd className="sm:col-span-2 text-[#0E3A23] font-semibold">{product.name}</dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
-                  <dt className="text-[#5A6B60] font-medium">Composition</dt>
-                  <dd className="sm:col-span-2 text-[#0E3A23] font-medium">{product.genericName}</dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
-                  <dt className="text-[#5A6B60] font-medium">Strength</dt>
-                  <dd className="sm:col-span-2 text-[#0E3A23] font-semibold">{product.strength}</dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
-                  <dt className="text-[#5A6B60] font-medium">Dosage Form</dt>
-                  <dd className="sm:col-span-2 text-[#0E3A23] font-semibold">{product.dosageForm}</dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
-                  <dt className="text-[#5A6B60] font-medium">Pack Presentation</dt>
-                  <dd className="sm:col-span-2 text-[#0E3A23] font-semibold">{product.packSize}</dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3.5">
-                  <dt className="text-[#5A6B60] font-medium">Storage &amp; Handling</dt>
-                  <dd className="sm:col-span-2 text-[#0E3A23]">{product.storageCondition}</dd>
-                </div>
+                <SpecRow label="Brand Name">{product.name}</SpecRow>
+                <SpecRow label="Generic Name">{product.genericName}</SpecRow>
+                <SpecRow label="Composition">
+                  {product.compositionBasis && (
+                    <p className="mb-1.5 font-normal text-[#4A5D52]">{product.compositionBasis}:</p>
+                  )}
+                  <ul className="space-y-1.5">
+                    {product.composition.map((item) => (
+                      <li key={item.ingredient} className="flex items-start justify-between gap-4">
+                        <span>
+                          {item.ingredient}
+                          {item.note && (
+                            <span className="block text-[13px] font-normal text-[#4A5D52]">
+                              {item.note}
+                            </span>
+                          )}
+                        </span>
+                        {item.amount && (
+                          <span className="shrink-0 font-semibold">{item.amount}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </SpecRow>
+                <SpecRow label="Strength">{product.strength ?? SEE_PACK}</SpecRow>
+                <SpecRow label="Dosage Form">{product.dosageForm}</SpecRow>
+                <SpecRow label="Pack Presentation">{product.packSize}</SpecRow>
+                <SpecRow label="Colours">{product.colours ?? SEE_PACK}</SpecRow>
+                <SpecRow label="Dosage">{product.dosage}</SpecRow>
+                <SpecRow label="Storage &amp; Handling">{product.storageCondition}</SpecRow>
+                <SpecRow label="Manufactured By">
+                  {product.manufacturer ? (
+                    <>
+                      {product.manufacturer.name}
+                      <span className="block text-[13px] font-normal text-[#4A5D52]">
+                        {product.manufacturer.address}
+                      </span>
+                      <span className="block text-[13px] font-normal text-[#4A5D52]">
+                        Mfg. Lic. No. {product.manufacturer.licence}
+                      </span>
+                    </>
+                  ) : (
+                    SEE_PACK
+                  )}
+                </SpecRow>
+                <SpecRow label="Marketed By">
+                  Glint Pharmaceuticals
+                  <span className="block text-[13px] font-normal text-[#4A5D52]">
+                    D.No : 6-1/10, Sai Ram Nagar Colony, Kistareddypet, Ameenpur, Patancheruvu,
+                    Sangareddy, Hyderabad &ndash; 502032
+                  </span>
+                </SpecRow>
               </dl>
+            </div>
+
+            {/* Cautions */}
+            <div className="mt-8 rounded-2xl border border-red-200 bg-white p-5">
+              <h2 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-red-800">
+                <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+                Cautions
+              </h2>
+              <ul className="mt-3 list-disc pl-5 space-y-2 text-[13.5px] text-[#3D5245] leading-relaxed">
+                {product.safetyAlert && (
+                  <li className="font-semibold text-red-900">{product.safetyAlert}</li>
+                )}
+                {product.cautions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mt-4 pt-3.5 border-t border-[#EDF2EA] text-[13px] text-[#4A5D52] leading-relaxed">
+                Adverse reactions, precautions, and contraindications are set out in the full
+                prescribing information, available to HealthCare Professionals{' '}
+                <Link
+                  to={`/contact?product=${encodeURIComponent(product.name)}`}
+                  className="font-semibold text-[#0E3A23] underline underline-offset-4 hover:text-[#4E7D2A]"
+                >
+                  on request
+                </Link>
+                .
+              </p>
             </div>
 
             {/* Clinical Indications & Key Benefits */}
@@ -195,7 +284,8 @@ export const ProductDetailPage: React.FC = () => {
             <p className="mt-6 text-[12px] text-[#5A6B60] leading-relaxed border-t border-[#EDF2EA] pt-4">
               <strong>Disclaimer:</strong> Product information presented here is for reference by
               HealthCare Professionals and Pharmacies. Always use strictly as directed by a
-              Registered Medical Practitioner.
+              Registered Medical Practitioner. Product information last updated:{' '}
+              {PRODUCT_INFO_UPDATED}.
             </p>
           </div>
         </div>

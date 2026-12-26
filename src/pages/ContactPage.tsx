@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { Clock, ExternalLink, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { WhatsAppIcon, getWhatsAppUrl } from '../components/WhatsAppButton';
 import { THERAPEUTIC_AREAS } from '../data/pharmaData';
@@ -14,6 +14,28 @@ interface FormState {
   interest: string;
   message: string;
 }
+
+type Channel = 'whatsapp' | 'email';
+
+const OFFICIAL_EMAIL = 'glintpharmaceuticals@gmail.com';
+
+/** Builds the link that opens the visitor's own WhatsApp or email app with the inquiry filled in. */
+const buildInquiryUrl = (form: FormState, channel: Channel) => {
+  const body = [
+    `Name: ${form.fullName.trim()}`,
+    `Organization: ${form.organization.trim()} (${form.organizationType})`,
+    `Phone: ${form.phone.trim() || 'Not provided'}`,
+    `Email: ${form.email.trim() || 'Not provided'}`,
+    `Topic: ${form.interest.trim()}`,
+    '',
+    form.message.trim() || 'Please share details.',
+  ].join('\n');
+
+  if (channel === 'whatsapp') return getWhatsAppUrl(body);
+
+  const subject = `${form.interest.trim()} — ${form.organization.trim()}`;
+  return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
 
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -39,21 +61,40 @@ export const ContactPage: React.FC = () => {
   });
 
   const [error, setError] = useState<string>('');
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [openedIn, setOpenedIn] = useState<Channel | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.fullName.trim() || !form.organization.trim() || !form.email.trim()) {
-      setError('Please complete your name, organization, and work email address.');
+    setOpenedIn(null);
+    if (!form.fullName.trim() || !form.organization.trim()) {
+      setError('Please enter your name and organization.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setError('Please enter a valid work email address.');
+    const email = form.email.trim();
+    const phoneDigits = form.phone.replace(/\D/g, '');
+    if (!email && !phoneDigits) {
+      setError('Please enter a phone number or an email address so we can reply.');
+      return;
+    }
+    if (phoneDigits && phoneDigits.length < 10) {
+      setError('Please enter a valid phone number with at least 10 digits.');
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Please enter a valid email address.');
       return;
     }
     setError('');
-    const refCode = `GLP-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedRef(refCode);
+
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const channel: Channel = submitter?.value === 'email' ? 'email' : 'whatsapp';
+    const url = buildInquiryUrl(form, channel);
+    if (channel === 'whatsapp') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = url;
+    }
+    setOpenedIn(channel);
   };
 
   return (
@@ -80,203 +121,188 @@ export const ContactPage: React.FC = () => {
           {/* Inquiry Form */}
           <div className="lg:col-span-7">
             <div className="glass-surface rounded-2xl p-5 sm:p-9">
-              {submittedRef ? (
-                <div className="animate-fade-up py-8 text-center">
-                  <div className="w-14 h-14 rounded-full bg-[#EAF3E4] text-[#4E7D2A] inline-flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h2 className="mt-5 text-[22px] sm:text-[24px] font-bold text-[#0E3A23]">
-                    Inquiry Ready to Send
+              <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
+                <div>
+                  <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0E3A23]">
+                    Send an Inquiry
                   </h2>
-                  <p className="mt-2.5 text-[14.5px] sm:text-[15px] text-[#4A5D52] max-w-md mx-auto leading-relaxed">
-                    Thank you, <span className="font-semibold text-[#0E3A23]">{form.fullName}</span>.
-                    Send your prepared inquiry directly via WhatsApp or Email so our team receives it immediately.
+                  <p className="mt-1 text-[13.5px] sm:text-[14px] text-[#5A6B60]">
+                    Share your requirements and our regional team will respond within one business day.
+                    Add a phone number or an email address so we can reply.
                   </p>
-                  <div className="mt-5 inline-block rounded-xl bg-white border border-[#DCE6D8] px-4 py-2.5 text-[13px] text-[#0E3A23]">
-                    Reference ID: <span className="font-bold text-[#4E7D2A]">{submittedRef}</span>
+                </div>
+
+                {error && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-800"
+                  >
+                    {error}
                   </div>
-                  <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <a
-                      href={getWhatsAppUrl(
-                        `Inquiry Ref: ${submittedRef}\nName: ${form.fullName}\nOrganization: ${form.organization} (${form.organizationType})\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\nTopic: ${form.interest}\nMessage: ${form.message || 'Please share details.'}`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-[#1EBE5D]"
-                    >
-                      <WhatsAppIcon className="w-5 h-5" />
-                      <span>Send on WhatsApp</span>
-                    </a>
-                    <a
-                      href={`mailto:glintpharmaceuticals@gmail.com?subject=${encodeURIComponent(
-                        `[${submittedRef}] ${form.interest} — ${form.organization}`
-                      )}&body=${encodeURIComponent(
-                        `Name: ${form.fullName}\nOrganization: ${form.organization} (${form.organizationType})\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\nTopic: ${form.interest}\n\nMessage:\n${form.message || 'Please share details.'}`
-                      )}`}
-                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-[#144D2F]"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>Send via Email</span>
-                    </a>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="fullName" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                      Full Name *
+                    </label>
+                    <input
+                      id="fullName"
+                      type="text"
+                      value={form.fullName}
+                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                      placeholder="Dr. Ananya Sharma"
+                      className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
+                      required
+                    />
                   </div>
-                  <div className="mt-5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmittedRef(null);
-                        setForm({
-                          fullName: '',
-                          organization: '',
-                          organizationType: 'Hospital / Clinic',
-                          email: '',
-                          phone: '',
-                          interest: 'Product & Supply Inquiry',
-                          message: '',
-                        });
-                      }}
-                      className="text-[13px] font-semibold text-[#5A6B60] hover:text-[#0E3A23] underline underline-offset-4"
-                    >
-                      Start Another Inquiry
-                    </button>
+
+                  <div>
+                    <label htmlFor="organization" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                      Organization / Institution *
+                    </label>
+                    <input
+                      id="organization"
+                      type="text"
+                      value={form.organization}
+                      onChange={(e) => setForm({ ...form, organization: e.target.value })}
+                      placeholder="Metro Care Hospital"
+                      className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
+                      required
+                    />
                   </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0E3A23]">
-                      Send an Inquiry
-                    </h2>
-                    <p className="mt-1 text-[13.5px] sm:text-[14px] text-[#5A6B60]">
-                      Share your requirements and our regional team will respond within one business day.
-                    </p>
-                  </div>
-
-                  {error && (
-                    <div
-                      role="alert"
-                      className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-800"
-                    >
-                      {error}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="fullName" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                        Full Name *
-                      </label>
-                      <input
-                        id="fullName"
-                        type="text"
-                        value={form.fullName}
-                        onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                        placeholder="Dr. Ananya Sharma"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
-                        required
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="organization" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                        Organization / Institution *
-                      </label>
-                      <input
-                        id="organization"
-                        type="text"
-                        value={form.organization}
-                        onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                        placeholder="Metro Care Hospital"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="email" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                        Work Email *
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="procurement@metrocare.org"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
-                        required
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="phone" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                        Phone Number
-                      </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="Enter your contact number"
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="organizationType" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                        Organization Type
-                      </label>
-                      <select
-                        id="organizationType"
-                        value={form.organizationType}
-                        onChange={(e) => setForm({ ...form, organizationType: e.target.value })}
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
-                      >
-                        <option>Hospital / Clinic</option>
-                        <option>Pharmacy / Retail Chain</option>
-                        <option>Healthcare Professional</option>
-                        <option>Medical Institution</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label htmlFor="interest" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                        Inquiry Topic
-                      </label>
-                      <input
-                        id="interest"
-                        type="text"
-                        value={form.interest}
-                        onChange={(e) => setForm({ ...form, interest: e.target.value })}
-                        className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
-                      Message &amp; Requirements
+                    <label htmlFor="email" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                      Email
                     </label>
-                    <textarea
-                      id="message"
-                      rows={4}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Tell us about your therapeutic portfolio interests or product inquiry..."
+                    <input
+                      id="email"
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="procurement@metrocare.org"
                       className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="btn-sheen w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center rounded-full bg-[#0E3A23] px-7 py-3 text-[14.5px] font-semibold text-white hover:bg-[#144D2F] active:scale-[0.98] transition-all"
-                  >
-                    Submit Inquiry
-                  </button>
-                </form>
-              )}
+                  <div>
+                    <label htmlFor="phone" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                      Phone Number
+                    </label>
+                    <input
+                      id="phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      placeholder="Enter your contact number"
+                      className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="organizationType" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                      Organization Type
+                    </label>
+                    <select
+                      id="organizationType"
+                      value={form.organizationType}
+                      onChange={(e) => setForm({ ...form, organizationType: e.target.value })}
+                      className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
+                    >
+                      <option>Hospital / Clinic</option>
+                      <option>Pharmacy / Retail Chain</option>
+                      <option>Healthcare Professional</option>
+                      <option>Medical Institution</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="interest" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                      Inquiry Topic
+                    </label>
+                    <input
+                      id="interest"
+                      type="text"
+                      value={form.interest}
+                      onChange={(e) => setForm({ ...form, interest: e.target.value })}
+                      className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-[13px] font-semibold text-[#0E3A23] mb-1.5">
+                    Message &amp; Requirements
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    placeholder="Tell us about your therapeutic portfolio interests or product inquiry..."
+                    className="w-full rounded-xl border border-[#DCE6D8] bg-white px-4 py-2.5 text-[16px] sm:text-[14px] text-[#0E3A23] focus:outline-none focus:border-[#4E7D2A]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="submit"
+                      value="whatsapp"
+                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 text-[14.5px] font-semibold text-[#0E3A23] hover:bg-[#1EBE5D] active:scale-[0.98] transition-all"
+                    >
+                      <WhatsAppIcon className="w-5 h-5" />
+                      <span>Send on WhatsApp</span>
+                    </button>
+                    <button
+                      type="submit"
+                      value="email"
+                      className="btn-sheen w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0E3A23] px-7 py-3 text-[14.5px] font-semibold text-white hover:bg-[#144D2F] active:scale-[0.98] transition-all"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Send by Email</span>
+                    </button>
+                  </div>
+                  <p className="mt-3 text-[13px] text-[#5A6B60] leading-relaxed">
+                    This opens WhatsApp or your email app with your inquiry filled in. Press send
+                    there to deliver it.
+                  </p>
+                </div>
+
+                <div role="status">
+                  {openedIn && (
+                    <div className="animate-fade-up rounded-xl border border-[#DCE6D8] bg-[#EAF3E4] px-4 py-3.5 text-[13.5px] text-[#0E3A23] leading-relaxed">
+                      <p>
+                        <strong>One step left:</strong> press send in{' '}
+                        {openedIn === 'whatsapp' ? 'WhatsApp' : 'your email app'}. We receive your
+                        inquiry only after you send it there.
+                      </p>
+                      <p className="mt-1.5">
+                        Nothing opened?{' '}
+                        <a
+                          href={buildInquiryUrl(form, openedIn)}
+                          {...(openedIn === 'whatsapp'
+                            ? { target: '_blank', rel: 'noopener noreferrer' }
+                            : {})}
+                          className="font-semibold underline underline-offset-4"
+                        >
+                          Try again
+                        </a>{' '}
+                        or call{' '}
+                        <a href="tel:+918688353005" className="font-semibold underline underline-offset-4">
+                          +91 8688353005
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </form>
             </div>
           </div>
 
