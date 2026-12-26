@@ -129,6 +129,16 @@ export const ProductDetailPage: React.FC = () => {
             <p className="mt-4 text-[15px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
               {product.description}
             </p>
+            {product.activeRoles && (
+              <dl className="mt-3 space-y-2 text-[15px] sm:text-[16px] text-[#4A5D52] leading-relaxed">
+                {product.activeRoles.map(({ name, role }) => (
+                  <div key={name}>
+                    <dt className="inline font-semibold text-[#0E3A23]">{name}: </dt>
+                    <dd className="inline">{role}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             {product.safetyAlert && (
               <div

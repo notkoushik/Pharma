@@ -31,8 +31,8 @@ export interface Manufacturer {
   certification: string;
 }
 
-/** Date the product details below were last checked against the physical packs. */
-export const PRODUCT_INFO_UPDATED = '25 December 2026';
+/** Date the product details below were last updated. */
+export const PRODUCT_INFO_UPDATED = '26 December 2026';
 
 const SCHEDULE_H_CAUTION =
   'Schedule H prescription drug. Not to be sold by retail without the prescription of a Registered Medical Practitioner.';
@@ -74,6 +74,8 @@ export interface ProductItem {
   safetyAlert?: string;
   cautions: string[];
   description: string;
+  /** What each active does, shown under the description on the product page. */
+  activeRoles?: { name: string; role: string }[];
   indications: string[];
   keyBenefits: string[];
   prescriptionStatus: string;
@@ -282,11 +284,11 @@ export const PRODUCTS: ProductItem[] = [
     dosage: 'Follow the directions printed on the carton.',
     cautions: ['For external use only.', 'Read the cautions printed on the carton before use.'],
     description:
-      'Fast-absorbing multi-action topical analgesic gel combining anti-inflammatory, counter-irritant, and warming soothing actives for rapid relief from neck, shoulder, lower back, sprain, and joint pain.',
+      'Diclofenac Gel is a topical pain-relieving and anti-inflammatory medicine (NSAID). It is applied externally to reduce localized pain, inflammation and swelling.',
     indications: [
-      'Lower back pain, neck stiffness & shoulder soreness',
-      'Sports sprains, muscular strains & tendonitis',
-      'Localized osteoarthritis & joint discomfort',
+      'Osteoarthritis',
+      'Low back pain & joint pain',
+      'Sports injuries: sprains and strains',
     ],
     keyBenefits: [
       'Five-active synergistic formula targets pain & stiffness locally',
@@ -363,7 +365,17 @@ export const PRODUCTS: ProductItem[] = [
     manufacturer: { ...ULTRA_DRUGS, certification: 'WHO-GMP Certified' },
     cautions: [SCHEDULE_H_CAUTION, KEEP_FROM_CHILDREN],
     description:
-      'Broad-spectrum film-coated cephalosporin (Cefuroxime 500 mg) and beta-lactamase inhibitor (Clavulanic Acid 125 mg) tablet indicated for respiratory, urinary, skin, soft-tissue, and post-surgical bacterial infections.',
+      'Cefuroxime 500 mg + Clavulanic Acid 125 mg is a combination antibiotic used to treat certain bacterial infections.',
+    activeRoles: [
+      {
+        name: 'Cefuroxime',
+        role: 'A second-generation cephalosporin antibiotic that inhibits bacterial cell-wall synthesis.',
+      },
+      {
+        name: 'Clavulanic Acid',
+        role: 'A beta-lactamase inhibitor that protects cefuroxime against certain beta-lactamase enzymes.',
+      },
+    ],
     indications: [
       'Surgical site & post-operative bacterial infections',
       'Upper & lower respiratory tract infections',
@@ -454,11 +466,11 @@ export const PRODUCTS: ProductItem[] = [
       KEEP_FROM_CHILDREN,
     ],
     description:
-      'Extended-release oral penem antimicrobial tablet offering reliable tissue penetration and broad bactericidal coverage for urinary tract and resistant bacterial infections.',
+      'Faropenem is an oral beta-lactam antibiotic of the penem class, known for its broad-spectrum antibacterial activity against Gram-positive & Gram-negative pathogens. Faropenem is safe, effective & well tolerated in UTI, LRTI & SSTI.',
     indications: [
-      'Urinary tract infections & bacterial prostatitis',
-      'Community-acquired respiratory & ENT infections',
-      'Resistant skin & post-surgical bacterial infections',
+      'Urinary tract infections (UTI)',
+      'Lower respiratory tract infections (LRTI)',
+      'Skin & soft tissue infections (SSTI)',
     ],
     keyBenefits: [
       'Extended-release matrix maintains steady therapeutic plasma levels',
